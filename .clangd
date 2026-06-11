@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: build
+  Remove:
+    - -G0
+Diagnostics:
+  Suppress:
+    - pp_expr_bad_token_lparen
