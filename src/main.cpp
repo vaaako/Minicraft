@@ -1,33 +1,39 @@
+#include "entity/player.hpp"
+#include "gfx/sprite.hpp"
+#include "gfx/spritesheet.hpp"
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <oslib/oslib.h>
 
-#define PSP_BUF_WIDTH  512 // Near power of two to 480
-#define PSP_SRC_WIDTH  480
-#define PSP_SRC_HEIGHT 272
-
 // Callbacks for PSP. Without it, the home buttons doesn't work
-PSP_MODULE_INFO("Minicraft PSP", 0, 1, 0); // Name, Attributes, Major Version, Minor version
+PSP_MODULE_INFO("Beetleventure PSP", 0, 1, 0); // Name, Attributes, Major Version, Minor version
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
 
 int main() {
-	pspDebugScreenInit();
-
 	oslInit(0);
 	oslInitGfx(OSL_PF_8888, 1); // "32-bit color mode, providing high precision and smooth gradients"
+	oslInitAudio();
+	oslSetQuitOnLoadFailure(1); // "display a message indicating the name of the missing file and then quit immediately"
+
+	Sprite::sheet = new SpriteSheet("assets/sprites/spritesheet.png", 8);
+	Player player = Player();
 
 	while(!osl_quit) {
 		oslStartDrawing();
+		oslReadKeys();
 		oslCls();
 
-		pspDebugScreenSetXY(0, 0);
-		pspDebugScreenPrintf("Hello PSP!\n");
+		player.update();
+		player.draw();
 
 		oslEndDrawing();
+		oslSwapBuffers();
 		oslEndFrame();
-		oslSyncFrame();
+		oslSyncFrame(); // Wait vsync. Keeps 60fps
+	
 	}
 
+	delete Sprite::sheet;
 	oslEndGfx();
 	oslQuit();
 }
