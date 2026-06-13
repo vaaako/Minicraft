@@ -23,6 +23,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 	-O2 # -O3 may cause bugs on MIPS toolchain
 	-G0 # Disable small data optimization. Avoids some issues
 	-Wall
+	-Wpadded
 )
 # Copy assets folder to build
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
