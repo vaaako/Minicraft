@@ -7,7 +7,7 @@
 class WorldGen {
 	public:
 		WorldGen(const u32 w, const u32 h) noexcept;
-		~WorldGen() noexcept;
+		~WorldGen() noexcept = default;
 
 		// Create and map and rejects it if the minimum criteria isn't achived:
 		// - 100 rock tiles

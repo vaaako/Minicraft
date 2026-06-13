@@ -1,5 +1,10 @@
+#include "dimensions.hpp"
 #include "entity/player.hpp"
 #include "gfx/renderer.hpp"
+#include "world/mapdata.hpp"
+#include "world/noisegen.hpp"
+#include "world/tiles/grasstile.hpp"
+#include "world/worldgen.hpp"
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <oslib/oslib.h>
@@ -18,17 +23,55 @@ int main() {
 	// Disable bilinear filter
 	oslSetBilinearFilter(0);
 
+	// Initialize after osl
+	NoiseGen::random = new Random();
+
 	Player player = Player();
 	Renderer renderer = Renderer("assets/sprites/spritesheet.png");
+
+	WorldGen world_gen = WorldGen(128, 128);
+	MapData map = world_gen.create_and_validate_top_map();
+	// MapData map = world_gen.create_top_map();
+
 
 	while(!osl_quit) {
 		oslReadKeys();
 	
-		renderer.clear(RGBA(255, 0, 0, 255));
+		renderer.clear();
 		renderer.begin_draw();
 
+		// Descolate world to keep player at the center
+		const s32 cam_x = player.x - Dimensions::PSP_WIDTH4;
+		const s32 cam_y = player.y - Dimensions::PSP_HEIGHT4;
+
+		// Tells first visible tiles.
+		// Camera position is in pixels (e.g., 784)
+		// Dividng by 16 converts pixels to tile index (e.g., 784 / 16 = 49)
+		// This tells which tile to start rendering from,
+		// so don't render tiles that are off-screen o the left/top
+		//
+		// Without it, the loop would start on (0, 0),
+		// which may be outside the screen
+		const s32 start_x = cam_x >> 4; // same as 'x / 16'
+		const s32 start_y = cam_y >> 4;
+
+		renderer.set_offset(cam_x, cam_y);
+		// '/ 16': Calc how many sprites inside the screen
+		// +1 to make partial tiles also visible
+		// (+2 because 136 / 16 = 8.5)
+		for(s32 y = 0; y < (Dimensions::PSP_HEIGHT2 / 16) + 2; y++) {
+			for(s32 x = 0; x < (Dimensions::PSP_WIDTH2  / 16) + 1; x++) {
+				const s32 tile_x = start_x + x;
+				const s32 tile_y = start_y + y;
+				if(map.get_tile(tile_x, tile_y) == Tile::TILE_GRASS) {
+					GrassTile::render(renderer, map, tile_x, tile_y);
+				}
+			}
+		}
+		renderer.set_offset(0, 0);
 		player.update();
 		player.draw(renderer);
+	
 
 		renderer.flush();
 
@@ -38,4 +81,6 @@ int main() {
 
 	oslEndGfx();
 	oslQuit();
+
+	delete NoiseGen::random;
 }

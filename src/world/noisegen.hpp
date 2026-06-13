@@ -7,7 +7,7 @@
 class NoiseGen {
 	public:
 		// Share same random object
-		static Random random;
+		static Random* random;
 
 		// Raw noise values, one float per tile position
 		float* values;

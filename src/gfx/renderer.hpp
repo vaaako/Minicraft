@@ -12,9 +12,6 @@ class Renderer {
 		// Individual tile size in the sprite sheet
 		static constexpr u8 TILE_SIZE = 8;
 
-		static constexpr u16 WIDTH = 480;
-		static constexpr u16 HEIGHT = 272;
-
 		Renderer(const char* path) noexcept;
 		~Renderer() noexcept;
 
@@ -27,6 +24,10 @@ class Renderer {
 		// Unlocks and draws the buffer to the display. Call once at the end of each frame
 		void flush() noexcept;
 
+		// Sets a global drawing offset applied to all subsequent draw calls.
+		// Used to implment camera scrolling, instead of adjusting every tile's screen position
+		void set_offset(const s32 x, const s32 y) noexcept;
+
 		// Colorize and cache sprites
 		OSL_IMAGE* get_colorized(
 			const u32 tx, const u32 ty,
@@ -34,11 +35,14 @@ class Renderer {
 			const Palette& palette
 		);
 
+		OSL_IMAGE* buffer;
 	private:
 		// Sprites are apprended to buffer
 		// then buffer is draw with one draw call
-		OSL_IMAGE* buffer;
+		// OSL_IMAGE* buffer;
 		// Sprite sheet
 		OSL_IMAGE* sheet;
 		std::unordered_map<size_t, OSL_IMAGE*> cache;
+
+		s32 offset_x, offset_y;
 };

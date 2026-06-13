@@ -1,11 +1,12 @@
 #include "math/random.hpp"
 #include "oslmath.h"
 #include <psprtc.h>
+#include <time.h>
+
+#include <oslib/oslib.h>
 
 Random::Random() noexcept {
-	u64 tick;
-	sceRtcGetCurrentTick(&tick); // CUrrent PSP clock as seed
-	oslSrand((u32)tick);
+	oslSrand(time(0));
 }
 
 s32 Random::next_int(const u32 max) noexcept {

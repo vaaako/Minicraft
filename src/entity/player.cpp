@@ -1,10 +1,11 @@
 #include "player.hpp"
+#include "dimensions.hpp"
 #include <oslib/oslib.h>
 
 Player::Player() noexcept {
-	// Start in the center of the screen
-	this->x = 240;
-	this->y = 136;
+	// Gorld position
+	this->x = 64 * 16;
+	this->y = 64 * 16;
 
 	this->sprite.x = 0;
 	this->sprite.y = 14; // Player tile Y location
@@ -76,5 +77,9 @@ void Player::draw(Renderer& renderer) noexcept {
 	}
 
 	this->sprite.x = sx * this->sprite.w; // Advance by width
-	renderer.draw(this->sprite, this->x, this->y);
+
+	// Player always drawn at the center of the screen
+	const s32 screen_x = Dimensions::PSP_WIDTH4 - 8; // 'WIDTH - 8': minus player size
+	const s32 screen_y = Dimensions::PSP_HEIGHT4 - 8;
+	renderer.draw(this->sprite, screen_x, screen_y);
 }

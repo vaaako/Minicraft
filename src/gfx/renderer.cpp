@@ -1,8 +1,12 @@
 #include "gfx/renderer.hpp"
+#include "dimensions.hpp"
+#include "drawing.h"
 #include "gfx/sprite.hpp"
 
+// Using (WIDTH / 2) and (HEIGHT / 2) to make a zoom effect
+
 Renderer::Renderer(const char* path) noexcept {
-	this->buffer = oslCreateImage(Renderer::WIDTH, Renderer::HEIGHT,
+	this->buffer = oslCreateImage(Dimensions::PSP_WIDTH2, Dimensions::PSP_HEIGHT2,
 		OSL_IN_RAM, OSL_PF_8888 // IN RAM for operations like flip
 	);
 
@@ -51,8 +55,8 @@ OSL_IMAGE* Renderer::get_colorized(const u32 tx, const u32 ty, const u32 tw, con
 
 
 void Renderer::begin_draw() noexcept {
-	oslLockImage(this->buffer);
 	oslStartDrawing();
+	oslLockImage(this->buffer);
 }
 
 void Renderer::clear(const u32 color) noexcept {
@@ -60,6 +64,9 @@ void Renderer::clear(const u32 color) noexcept {
 }
 
 void Renderer::draw(const Sprite& sprite, const u32 x, const u32 y) noexcept {
+	const s32 screen_x = x - this->offset_x;
+	const s32 screen_y = y - this->offset_y;
+
 	const u32 tx = sprite.x * Renderer::TILE_SIZE;
 	const u32 ty = sprite.y * Renderer::TILE_SIZE;
 	const u32 tw = sprite.w * Renderer::TILE_SIZE;
@@ -67,23 +74,43 @@ void Renderer::draw(const Sprite& sprite, const u32 x, const u32 y) noexcept {
 
 	// Colorize sprite
 	OSL_IMAGE* img = this->get_colorized(tx, ty, tw, th, sprite.palette);
+	u32* src_pixels  = (u32*)img->data;
+	u32* dst_pixels  = (u32*)this->buffer->data;
 
 	// Copy pixels into buffer
 	for(u32 py = 0; py < th; py++) {
 		for(u32 px = 0; px < tw; px++) {
+			// Mirror horizontally/vertically if needed
 			const u32 src_px = (sprite.flip_x) ? (tw - 1 - px) : px;
 			const u32 src_py = (sprite.flip_y) ? (th - 1 - py) : py;
-			const u32 pixel = oslGetImagePixel(img, src_px, src_py);
-			if(pixel == 0) continue;
-			oslSetImagePixel(this->buffer, x + px, y + py, pixel);
+			// Read pixel from colorized sprite
+			const u32 pixel = src_pixels[src_px + src_py * img->realSizeX];
+			if(pixel == 0) continue; // Remove black pixels
+			// Calculate destination position on screen
+			const s32 dx = screen_x + (s32)px;
+			const s32 dy = screen_y + (s32)py;
+			// Skip pixels outside the screen bounds
+			if(dx < 0 || dx >= (s32)Dimensions::PSP_WIDTH2) continue;
+			if(dy < 0 || dy >= (s32)Dimensions::PSP_HEIGHT2) continue;
+			// Write pixel to buffer
+			dst_pixels[dx + dy * this->buffer->realSizeX] = pixel;
 		}
 	}
 }
 
 void Renderer::flush() noexcept {
 	oslUnlockImage(this->buffer);
+	// Make it zoom on the sreen
+	this->buffer->stretchX = Dimensions::PSP_WIDTH; // scale x2
+	this->buffer->stretchY = Dimensions::PSP_HEIGHT;
 	oslDrawImageXY(this->buffer, 0, 0);
 
 	oslEndDrawing();
 	oslSwapBuffers();
+}
+
+
+void Renderer::set_offset(const s32 x, const s32 y) noexcept {
+	this->offset_x = x;
+	this->offset_y = y;
 }

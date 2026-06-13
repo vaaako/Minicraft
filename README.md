@@ -10,3 +10,11 @@ A [Minicraft](https://en.wikipedia.org/wiki/Minicraft) inspired game made from s
 
 # Compiling
 Install the PSP SDK with `setup.sh` and run `build.sh`. You should get the `EBOOT.PBP` file on `build/` folder
+
+# Some notes about the code
+**Inspiration**
+This code is heavily inspired by the original port on [konchunas/minecraft-psp](https://github.com/konchunas/minicraft-psp)
+
+**Tiles**
+In this case, I'm not using inheritance to avoid lookups in the vtable for multiple tiles in the scene per frame. The [`World`](src/worldgen/world.cpp) class iterates over visible tiles and run a switch-case instead to render the tiles
+

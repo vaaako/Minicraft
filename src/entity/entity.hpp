@@ -7,6 +7,10 @@
 // Interactable
 class Entity {
 	public:
+		// World position
+		u32 x, y;
+
+	public:
 		Entity() noexcept = default;
 		virtual ~Entity() = default;
 
@@ -23,9 +27,6 @@ class Entity {
 	protected:
 		Sprite sprite;
 
-		// Position on screen
-		u32 x;
-		u32 y;
 		u32 speed = 1;
 
 		// Animation

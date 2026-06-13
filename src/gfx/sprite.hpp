@@ -9,7 +9,7 @@ struct Sprite {
 	u32 x, y;
 	// Sprite size
 	u32 w, h;
-	u8 scale;
+	u8 scale = 1;
 	bool flip_x = false;
 	bool flip_y = false;
 };

@@ -3,7 +3,7 @@
 #include "psptypes.h"
 
 enum Tile : u8 {
-	TILE_WATER,
+	TILE_WATER = 0,
 	TILE_ROCK,
 	TILE_GRASS,
 	TILE_SAND,

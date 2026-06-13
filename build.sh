@@ -1,5 +1,7 @@
 #!/bin/bash
--DCMAKE_TOOLCHAIN_FILE=$PSPDEV/psp/share/pspdev.cmake
+
+set -e
+
 source env.sh
 # Initialize cmake
 psp-cmake -S . -B build
