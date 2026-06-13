@@ -15,13 +15,15 @@ int main() {
 	oslInitAudio();
 	oslSetQuitOnLoadFailure(1); // "display a message indicating the name of the missing file and then quit immediately"
 
+	oslSetBilinearFilter(0); // Disable bilinear filter
+
 	Sprite::sheet = new SpriteSheet("assets/sprites/spritesheet.png", 8);
 	Player player = Player();
 
 	while(!osl_quit) {
-		oslStartDrawing();
 		oslReadKeys();
-		oslCls();
+		oslStartDrawing();
+		oslClearScreen(RGBA(0, 0, 0, 255));
 
 		player.update();
 		player.draw();
@@ -30,7 +32,6 @@ int main() {
 		oslSwapBuffers();
 		oslEndFrame();
 		oslSyncFrame(); // Wait vsync. Keeps 60fps
-	
 	}
 
 	delete Sprite::sheet;

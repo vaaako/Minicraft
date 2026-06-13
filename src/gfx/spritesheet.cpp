@@ -3,20 +3,48 @@
 
 SpriteSheet::SpriteSheet(const char* path, const u8 tile_size)
 	// Load on RAM. Limited to ~2MB
-	: image(oslLoadImageFilePNG(const_cast<char*>(path), OSL_IN_RAM, OSL_PF_8888)), tile_size(tile_size) {
-
-	// Set magenta to transparent
-	// if(this->image) oslSetTransparentColor(RGBA(255, 0, 255, 255));
+	: image(oslLoadImageFilePNG(const_cast<char*>(path), OSL_IN_RAM, OSL_PF_8888)),
+	tile_size(tile_size) {
 }
 
 SpriteSheet::~SpriteSheet() {
-	if(this->image) {
-		oslDeleteImage(this->image);
-		this->image = nullptr;
-	}
+	for(auto& pair : cache) oslDeleteImage(pair.second);
+	oslDeleteImage(this->image);
 }
 
-// TODO: optimize. remove image delete and creation every frame
+OSL_IMAGE* SpriteSheet::get_colorized(const u32 tx, const u32 ty, const u32 tw, const u32 th, const Palette& palette) {
+	const size_t key = palette.hash(tx, ty, tw, th);
+	auto it = this->cache.find(key);
+	if(it != this->cache.end()) return it->second;
+
+	// Delete oldest
+	if(this->cache.size() >= SpriteSheet::MAX_CACHED) {
+		oslDeleteImage(this->cache.begin()->second);
+		this->cache.erase(this->cache.begin());
+	}
+
+	// Get sprite
+	OSL_IMAGE* result = oslCreateImage(tw, th, OSL_IN_RAM, OSL_PF_8888);
+
+	oslLockImage(this->image);
+	oslLockImage(result);
+
+	// Colorize pixels
+	for(u32 y = 0; y < th; y++) {
+		for(u32 x = 0; x < tw; x++) {
+			const u32 pixel = oslGetImagePixel(this->image, tx + x, ty + y); // Get color index
+			const u8 idx = Palette::pixel_to_index(pixel);
+			oslSetImagePixel(result, x, y, palette.colors[idx]);
+		}
+	}
+
+	oslUnlockImage(this->image);
+	oslUnlockImage(result);
+
+	this->cache[key] = result;
+	return result;
+}
+
 void SpriteSheet::draw(
 	const u32 x,
 	const u32 y,
@@ -31,38 +59,18 @@ void SpriteSheet::draw(
 ) {
 	if(!this->image) return;
 
-	const u32 tw = w * this->tile_size;
-	const u32 th = h * this->tile_size;
 	const u32 tx = sx * this->tile_size;
 	const u32 ty = sy * this->tile_size;
+	const u32 tw = w * this->tile_size;
+	const u32 th = h * this->tile_size;
 
-	// Current framebuffer
-	OSL_IMAGE* tmp = oslCreateImage(tw, th, OSL_IN_RAM, OSL_PF_8888);
-	if(!tmp) return;
+	// Get colorized spritesheet
+	OSL_IMAGE* img = this->get_colorized(tx, ty, tw, th, palette);
 
-	oslLockImage(this->image);
-	oslLockImage(tmp);
-
-	// Flip sprite and colorize
-	for(u32 py = 0; py < th; py++) {
-		for(u32 px = 0; px < tw; px++) {
-			const u32 src_x = (flip_x) ? (tx + tw - 1 - px) : (tx + px);
-			const u32 src_y = (flip_y) ? (ty + th - 1 - py) : (ty + py);
-
-			u32 pixel = oslGetImagePixel(this->image, src_x, src_y);
-			u8 idx = Palette::pixel_to_index(pixel); // Extract color index
-			u32 dst_color = palette.colors[idx];
-			oslSetImagePixel(tmp, px, py, dst_color);
-		}
-	}
-
-	oslUnlockImage(this->image);
-	oslUnlockImage(tmp);
-
-	tmp->x = x;
-	tmp->y = y;
-	tmp->stretchX = w * scale;
-	tmp->stretchY = h * scale;
-	oslDrawImage(tmp);
-	oslDeleteImage(tmp);
+	oslSetImageTileSize(img, tx, ty, tw, th); // Extract sprite
+	img->stretchX = tw * scale;
+	img->stretchY = th * scale;
+	if(flip_x) oslMirrorImageH(img);
+	if(flip_y) oslMirrorImageV(img);
+	oslDrawImageXY(img, x, y);
 }

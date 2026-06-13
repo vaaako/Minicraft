@@ -1,6 +1,7 @@
 #pragma once
 
 #include "psptypes.h"
+#include <cstddef>
 
 // 0 = black
 // 1 = dark gray
@@ -15,4 +16,7 @@ struct Palette {
 		u8 lum = pixel & 0xFF; // R channel on PSP 'ABGR'
 		return lum >> 6; // 0-63=0, 64-127=1, 128-191=2, 192-255=3
 	}
+
+	// Takes sprite position on spritesheet and hash it with the palette
+	size_t hash(const u32 tx, const u32 ty, const u32 tw, const u32 th) const noexcept;
 };

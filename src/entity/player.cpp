@@ -9,7 +9,7 @@ Player::Player() noexcept {
 	this->sprite.y = 14; // Where player tile starts
 	this->sprite.w = 2; // Two tiles
 	this->sprite.h = 2;
-	this->sprite.scale = 16;
+	this->sprite.scale = 1; // x2
 	this->sprite.palette = {
 		RGBA(0, 0, 0, 0), // idx 0: -1
 		RGBA( 51,   0,   0, 255), // idx 1: 100 = outline
