@@ -1,4 +1,5 @@
 #include "player.hpp"
+#include <oslib/oslib.h>
 
 Player::Player() noexcept {
 	// Start in the center of the screen
@@ -6,7 +7,7 @@ Player::Player() noexcept {
 	this->y = 136;
 
 	this->sprite.x = 0;
-	this->sprite.y = 14; // Where player tile starts
+	this->sprite.y = 14; // Player tile Y location
 	this->sprite.w = 2; // Two tiles
 	this->sprite.h = 2;
 	this->sprite.scale = 1; // x2
@@ -21,16 +22,8 @@ Player::Player() noexcept {
 void Player::update() noexcept {
 	this->moving = false;
 
-	if(osl_pad.held.up) {
-		this->y -= this->speed;
-		this->dir = Mob::Direction::Up;
-		this->moving = true;
-
-	} else if(osl_pad.held.down) {
-		this->y += this->speed;
-		this->dir = Mob::Direction::Down;
-		this->moving = true;
-	}
+	// Left-right first so if up/down and left/right are held together
+	// the up/down sprite will be rendered
 
 	if(osl_pad.held.left) {
 		this->x -= this->speed;
@@ -43,10 +36,21 @@ void Player::update() noexcept {
 		this->moving = true;
 	}
 
+	if(osl_pad.held.up) {
+		this->y -= this->speed;
+		this->dir = Mob::Direction::Up;
+		this->moving = true;
+
+	} else if(osl_pad.held.down) {
+		this->y += this->speed;
+		this->dir = Mob::Direction::Down;
+		this->moving = true;
+	}
+
 	if(this->moving) this->anim_timer = (this->anim_timer + 1) & 255; // wraps 0-255
 }
 
-void Player::draw() noexcept {
+void Player::draw(Renderer& renderer) noexcept {
 	// Sprite column in the sheet depends on direction and animation frame
 	
 	// 0 = down, 1 = up, 2 = side1, 3 = side2
@@ -72,5 +76,5 @@ void Player::draw() noexcept {
 	}
 
 	this->sprite.x = sx * this->sprite.w; // Advance by width
-	this->sprite.draw(this->x, this->y);
+	renderer.draw(this->sprite, this->x, this->y);
 }

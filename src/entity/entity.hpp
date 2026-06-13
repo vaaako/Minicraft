@@ -1,5 +1,6 @@
 #pragma once
 
+#include "gfx/renderer.hpp"
 #include "gfx/sprite.hpp" // Just "sprite.hpp" doesn't work on lsp for some reason
 #include "psptypes.h"
 
@@ -10,7 +11,7 @@ class Entity {
 		virtual ~Entity() = default;
 
 		virtual void update() noexcept = 0;
-		virtual void draw() noexcept = 0;
+		virtual void draw(Renderer& renderer) noexcept = 0;
 
 		// Returns current animation frame based on timer and speed
 		u32 get_anim_frame(const u32 frame_count) const;

@@ -1,0 +1,2 @@
+In this case, I'm not using inheritance to avoid lookups in the vtable
+for multiple tiles in the scene per frame

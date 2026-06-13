@@ -7,8 +7,5 @@ class Player : public Mob {
 		Player() noexcept;
 
 		void update() noexcept override;
-		void draw() noexcept override;
-
-	private:
-		u32 walk_dist = 0;
+		void draw(Renderer& renderer) noexcept override;
 };
