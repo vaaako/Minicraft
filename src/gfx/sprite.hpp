@@ -8,7 +8,7 @@ struct Sprite {
 	// Position on spritesheet
 	u32 x, y;
 	// Sprite size
-	u32 w, h;
+	u32 w = 1, h = 1;
 	u8 scale = 1;
 	bool flip_x = false;
 	bool flip_y = false;

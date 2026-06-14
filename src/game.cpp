@@ -1,6 +1,8 @@
 #include "game.hpp"
 #include "dimensions.hpp"
 
+#include "item/toolitem.hpp"
+#include "menu/inventorymenu.hpp"
 #include "world/tiles/natural/flowertile.hpp"
 #include "world/tiles/natural/stairstile.hpp"
 #include "world/tiles/natural/cactustile.hpp"
@@ -13,13 +15,32 @@
 #include "world/worldgen.hpp"
 
 Game::Game() noexcept : renderer("assets/sprites/spritesheet.png") {
+	this->player.inventory.add(new ToolItem(ToolType::axe, 0));
+	this->player.inventory.add(new ToolItem(ToolType::pickaxe, 0));
+	this->player.inventory.add(new ToolItem(ToolType::sword, 0));
 }
 
 Game::~Game() noexcept {
 	delete WorldGen::random;
 }
 
+
+void Game::set_menu(Menu* menu) noexcept {
+	delete this->menu; // delete previous menu
+	this->menu = menu;
+}
+
 void Game::update() noexcept {
+	if(this->menu != nullptr) {
+		const Menu::Result res = this->menu->tick(); // Menu closes here
+		if(res == Menu::Result::Close) this->set_menu(nullptr);
+		return; // Pause game while menu is open
+	}
+
+	if(osl_pad.pressed.square) {
+		this->set_menu(new InventoryMenu(this->player));
+	}
+
 	this->player.update(this->world);
 }
 
@@ -28,7 +49,7 @@ void Game::draw() noexcept {
 	this->renderer.begin_draw();
 
 	this->draw_objs();
-	// this->draw_ui();
+	this->draw_ui();
 
 	this->renderer.flush();
 }
@@ -94,5 +115,5 @@ void Game::draw_objs() noexcept {
 
 
 void Game::draw_ui() noexcept {
-
+	if(this->menu != nullptr) this->menu->render(this->renderer);
 }

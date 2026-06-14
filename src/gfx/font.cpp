@@ -2,46 +2,45 @@
 #include <algorithm>
 
 
-const std::string Font::chars =
-	"ABCDEFGHIJKLMNOPQRSTUVWXYZ      "
-	"0123456789.,!?'\"-+=/\\%()<>:;     ";
+const std::string Font::chars = ""  \
+	"ABCDEFGHIJKLMNOPQRSTUVWXYZ      "  \
+	"0123456789.,!?'\"-+=/\\%()<>:;     " \
+	"";
 
-void Font::draw(const std::string& msg, Renderer& renderer, s32 x, s32 y, const Palette& pal) {
+void Font::draw(Renderer& renderer, const std::string& msg, const u32 x, const u32 y, const Palette& pal) {
 	std::string upper = msg;
 	// font only has uppercase characters
 	std::transform(upper.begin(), upper.end(), upper.begin(), ::toupper);
 
 	Sprite s;
-	s.y = 30;
-	s.w = 1;
-	s.h = 1;
 	s.palette = pal;
 
 	for(u32 i = 0; i < upper.length(); i++) {
 		const s32 ix = chars.find_first_of(upper.at(i));
 		if(ix >= 0) {
-			s.x = ix;
+			s.x = ix % 32;      // column within row
+			s.y = 30 + ix / 32; // row 30 + overflow rows
 			renderer.draw(s, x + i * 8, y);
 		}
 	}
 }
 
 void Font::render_frame(Renderer& renderer, const std::string& title, const s32 x0, const s32 y0, const s32 x1, const s32 y1) {
-	const Palette frame_pal = Palette {
+	static const Palette frame_pal = Palette {
 		RGBA(  0,   0,   0,   0), // idx 0: -1
 		RGBA(  2,   2,  32, 255), // idx 1: 1
 		RGBA( 11,  11, 164, 255), // idx 2: 5
 		RGBA(206, 206, 236, 255), // idx 3: 445
 	};
 
-	const Palette bg_pal = Palette {
+	static const Palette bg_pal = Palette {
 		RGBA( 11,  11, 164, 255), // idx 0: 5
 		RGBA( 11,  11, 164, 255), // idx 1: 5
 		RGBA( 11,  11, 164, 255), // idx 2: 5
 		RGBA( 11,  11, 164, 255), // idx 3: 5
 	};
 
-	const Palette title_pal = Palette {
+	static const Palette title_pal = Palette {
 		RGBA( 11,  11, 164, 255), // idx 0: 5
 		RGBA( 11,  11, 164, 255), // idx 1: 5
 		RGBA( 11,  11, 164, 255), // idx 2: 5
@@ -49,8 +48,6 @@ void Font::render_frame(Renderer& renderer, const std::string& title, const s32 
 	};
 
 	Sprite s;
-	s.w = 1;
-	s.h = 1;
 
 	for(s32 y = y0; y <= y1; y++) {
 		for(s32 x = x0; x <= x1; x++) {
@@ -106,5 +103,5 @@ void Font::render_frame(Renderer& renderer, const std::string& title, const s32 
 	}
 
 	// draw title on top edge
-	Font::draw(title, renderer, x0 * 8 + 8, y0 * 8, title_pal);
+	Font::draw(renderer, title, x0 * 8 + 8, y0 * 8, title_pal);
 }

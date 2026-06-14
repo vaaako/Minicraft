@@ -13,7 +13,7 @@ class Mob : public Entity {
 		};
 
 	public:
-		s8 health = this->max_health;
+		s8 health = 10;
 	
 	public:
 		Mob() noexcept = default;

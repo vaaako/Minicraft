@@ -7,3 +7,4 @@ Diagnostics:
     - pp_expr_bad_token_lparen
     - expected_fn_body
     - redefinition_different_typedef
+    - typename_nested_not_found

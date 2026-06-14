@@ -1,5 +1,6 @@
 #include "player.hpp"
 #include "dimensions.hpp"
+#include "menu/inventorymenu.hpp"
 #include "world/worldgen.hpp"
 #include <oslib/oslib.h>
 
@@ -25,29 +26,24 @@ void Player::update(World& world) noexcept {
 	// Left-right first so if up/down and left/right are held together
 	// the up/down sprite will be rendered
 
-	this->moving = false;
+	this->moving = false; // Stop animation
 	s32 xa = 0;
 	s32 ya = 0;
 
 	if(osl_pad.held.left) {
 		xa -= this->speed;
 		this->dir = Mob::Direction::Left;
-
 	} else if(osl_pad.held.right) {
 		xa = this->speed;
 		this->dir = Mob::Direction::Right;
-		this->moving = true;
 	}
 
 	if(osl_pad.held.up) {
 		ya = -this->speed;
 		this->dir = Mob::Direction::Up;
-		this->moving = true;
-
 	} else if(osl_pad.held.down) {
 		ya = this->speed;
 		this->dir = Mob::Direction::Down;
-		this->moving = true;
 	}
 
 	// Can only attack when 'attack_time' is 0
@@ -77,7 +73,7 @@ void Player::update(World& world) noexcept {
 				if(this->stamina < this->max_stamina) this->stamina++;
 			}
 		}
-	} 
+	}
 
 	// Animation
 	if(xa != 0 || ya != 0) this->moving = this->move(world, xa, ya);

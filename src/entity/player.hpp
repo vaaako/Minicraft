@@ -1,8 +1,14 @@
 #pragma once
 
+#include "item/item.hpp"
+#include "item/inventory.hpp"
 #include "mob.hpp"
 
 class Player : public Mob {
+	public:
+		Item* active_item;
+		Inventory inventory;
+
 	public:
 		Player() noexcept;
 
