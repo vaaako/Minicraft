@@ -10,7 +10,9 @@
 struct MapData {
 	~MapData() noexcept;
 
+	// Tiles location
 	u8* tiles;
+	// World data (e.g., damage, sand tick, flower color etc)
 	u8* data;
 	u32 w, h;
 

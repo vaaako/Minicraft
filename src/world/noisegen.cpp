@@ -11,7 +11,7 @@ NoiseGen::NoiseGen(const u32 w, const u32 h, const u32 feature_size) noexcept
 	this->values = new float[w * h];
 
 	// Seed the corners of the grid at every feature_size interval
-	for(u32 y = 0; y < h; y += feature_size) {
+	for(u32 y = 0; y < w; y += feature_size) {
 		for(u32 x = 0; x < w; x += feature_size) {
 			this->set_sample(x, y, WorldGen::random->next_float() * 2 - 1);
 		}

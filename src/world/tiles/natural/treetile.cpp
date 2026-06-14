@@ -93,3 +93,21 @@ void TreeTile::render(Renderer& renderer, const World& world, const s32 x, const
 	}
 	renderer.draw(s, x * 16 + 8, y * 16 + 8);
 }
+
+
+void TreeTile::hurt(const World& world, const s32 x, const s32 y, const u8 dmg) {
+	u8& data  = world.map.data[x + y * world.map.w];
+	u8& tile  = world.map.tiles[x + y * world.map.w];
+
+	// Accumulate damage in data array
+	const u8 damage = data + dmg;
+
+	// destroy tree, replace with grass
+	if(damage >= 20) {
+		tile = Tile::TILE_GRASS;
+		data = 0; // reset
+	// store accumulated damage
+	} else {
+		data = damage;
+	}
+}

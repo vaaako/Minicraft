@@ -5,8 +5,8 @@
 
 #include <oslib/oslib.h>
 
-Random::Random() noexcept {
-	oslSrand(time(0));
+Random::Random() noexcept : seed(time(0)) {
+	oslSrand(this->seed);
 }
 
 s32 Random::next_int(const u32 max) noexcept {

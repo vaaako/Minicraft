@@ -17,6 +17,10 @@ int main() {
 	// Disable bilinear filter
 	oslSetBilinearFilter(0);
 
+	// Initialize after osl
+	// NOTE: For some reason, inside Game constructor, the world gen is always the same
+	// even tough the seeds are different each time
+	WorldGen::random = new Random();
 	Game game = Game();
 
 	while(!osl_quit) {

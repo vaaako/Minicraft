@@ -6,14 +6,23 @@ class Player : public Mob {
 	public:
 		Player() noexcept;
 
-		void update(const World& world) noexcept override;
+		void update(World& world) noexcept override;
 		void draw(Renderer& renderer) noexcept override;
 
 	private:
-		u8 attack_time = 0;
-		u8 attack_dir = 0;
+		void attack(World& world) noexcept;
 
+	private:
+		// Attack cooldown.
+		// Can only attack when zero
+		// Increases with tools
+		u8 attack_time = 0;
+		// Attack radius (in pixels)
+		static constexpr u8 attack_rad = 12;
+
+		// Each 10, increments stamina by 1
 		u8 stamina_recharge = 0;
+		// How much frames to start recharge stamina
 		u8 stamina_recharge_delay = 0;
 
 		u8 max_stamina = 10;

@@ -13,8 +13,6 @@
 #include "world/worldgen.hpp"
 
 Game::Game() noexcept : renderer("assets/sprites/spritesheet.png") {
-	// Initialize after osl
-	WorldGen::random = new Random();
 }
 
 Game::~Game() noexcept {

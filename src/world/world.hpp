@@ -23,6 +23,8 @@ class World {
 		void on_tile_stepped(const s32 x, const s32 y) const noexcept;
 		// Returns true for passable tiles
 		bool may_pass(const s32 x, const s32 y, const bool can_swim) const noexcept;
+		// Damage a tile
+		void hurt_tile(const s32 x, const s32 y, const u8 damage) noexcept;
 
 	private:
 		WorldGen worldgen;

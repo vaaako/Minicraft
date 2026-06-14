@@ -1,9 +1,10 @@
 #include "player.hpp"
 #include "dimensions.hpp"
+#include "world/worldgen.hpp"
 #include <oslib/oslib.h>
 
 Player::Player() noexcept {
-	// Gorld position
+	// World position
 	this->x = 64 * 16;
 	this->y = 64 * 16;
 
@@ -20,7 +21,7 @@ Player::Player() noexcept {
 	};
 }
 
-void Player::update(const World& world) noexcept {
+void Player::update(World& world) noexcept {
 	// Left-right first so if up/down and left/right are held together
 	// the up/down sprite will be rendered
 
@@ -49,10 +50,37 @@ void Player::update(const World& world) noexcept {
 		this->moving = true;
 	}
 
-	if(xa != 0 || ya != 0) {
-		this->moving = this->move(world, xa, ya);
+	// Can only attack when 'attack_time' is 0
+	if(this->attack_time > 0) this->attack_time--;
+	if(osl_pad.pressed.cross) {
+		if(this->stamina != 0) {
+			this->stamina--;
+			this->stamina_recharge = 0;
+			this->attack(world);
+		}
 	}
 
+	// Check stamina
+	if(this->stamina < this->max_stamina) {
+		if(this->stamina <= 0 && this->stamina_recharge_delay == 0 && this->stamina_recharge == 0) {
+			this->stamina_recharge_delay = 40; // penalty for getting to zero stamina
+		}
+
+		if(this->stamina_recharge_delay > 0) {
+			this->stamina_recharge_delay--;
+		}
+
+		if(this->stamina_recharge_delay == 0) {
+			this->stamina_recharge++;
+			while(this->stamina_recharge > 10) {
+				this->stamina_recharge -= 10;
+				if(this->stamina < this->max_stamina) this->stamina++;
+			}
+		}
+	}
+
+	// Animation
+	if(xa != 0 || ya != 0) this->moving = this->move(world, xa, ya);
 	if(this->moving) this->anim_timer = (this->anim_timer + 1) & 255; // wraps 0-255
 }
 
@@ -114,4 +142,33 @@ void Player::draw(Renderer& renderer) noexcept {
 	const s32 screen_x = Dimensions::PSP_WIDTH4 - 8; // 'WIDTH - 8': minus player size
 	const s32 screen_y = Dimensions::PSP_HEIGHT4 - 8;
 	renderer.draw(this->sprite, screen_x, screen_y);
+}
+
+
+void Player::attack(World& world) noexcept {
+	if(this->attack_time > 0) return;
+	this->attack_time = 4;
+
+	// Calculate target tile based on direction
+	const s32 yo = -2;
+	s32 xt = x >> 4;
+	s32 yt = (y + yo) >> 4;
+
+	switch (this->dir) {
+		case Mob::Direction::Up:
+			yt = (y - this->attack_rad + yo) >> 4;
+			break;
+		case Mob::Direction::Down:
+			yt = (y + this->attack_rad + yo) >> 4;
+			break;
+		case Mob::Direction::Left:
+			xt = (x - this->attack_rad) >> 4;
+			break;
+		case Mob::Direction::Right:
+			xt = (x + this->attack_rad) >> 4;
+			break;
+	}
+
+	// Hurt tile with random damage
+	world.hurt_tile(xt, yt, WorldGen::random->next_int(3) + 1);
 }

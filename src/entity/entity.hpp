@@ -18,7 +18,7 @@ class Entity {
 		Entity() noexcept = default;
 		virtual ~Entity() = default;
 
-		virtual void update(const World& world) noexcept = 0;
+		virtual void update(World& world) noexcept = 0;
 		virtual void draw(Renderer& renderer) noexcept = 0;
 
 		bool move(const World& world, const s32 xa, const s32 ya) noexcept;

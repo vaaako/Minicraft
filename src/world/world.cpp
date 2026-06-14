@@ -1,4 +1,5 @@
 #include "world/world.hpp"
+#include "world/tiles/natural/treetile.hpp"
 #include "world/tiles/tile.hpp"
 #include "world/worldgen.hpp"
 
@@ -47,5 +48,15 @@ bool World::may_pass(const s32 x, const s32 y, const bool can_swim) const noexce
 		case Tile::TILE_FLOWER: return true;
 		case Tile::TILE_WATER: return can_swim;
 		default: return false;
+	}
+}
+
+void World::hurt_tile(const s32 x, const s32 y, const u8 damage) noexcept {
+	switch (this->map.get_tile(x, y)) {
+		case Tile::TILE_TREE:
+			TreeTile::hurt(*this, x, y, damage);
+			break;
+		default:
+			break;
 	}
 }
