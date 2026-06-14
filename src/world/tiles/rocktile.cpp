@@ -4,7 +4,7 @@
 
 // (X: 5, 6, 7) are internal rock tiles, that's the reason of flipping
 
-void RockTile::render(Renderer& renderer, const MapData& map, const s32 x, const s32 y) {
+void RockTile::render(Renderer& renderer, const MapData& map, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
 		RGBA(204, 204, 204, 255), // idx 0: 444
 		RGBA(204, 204, 204, 255), // idx 1: 444

@@ -5,6 +5,7 @@
 #include "world/noisegen.hpp"
 #include "world/tiles/grasstile.hpp"
 #include "world/tiles/rocktile.hpp"
+#include "world/tiles/sandtile.hpp"
 #include "world/tiles/watertile.hpp"
 #include "world/worldgen.hpp"
 #include <pspkernel.h>
@@ -75,6 +76,9 @@ int main() {
 						break;
 					case Tile::TILE_ROCK:
 						RockTile::render(renderer, map, tile_x, tile_y);
+						break;
+					case Tile::TILE_SAND:
+						SandTile::render(renderer, map, tile_x, tile_y);
 						break;
 				}
 			}
