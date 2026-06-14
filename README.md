@@ -11,7 +11,7 @@ This code is **heavily** inspired by the original port on [konchunas/minecraft-p
 - `env.sh`: Set up SDK path
 - `build.sh`: Compile source code
 
-`.clangd` is configurated to ignore `-G0` flag and suppress *"macro '__GLIBC_USE' is not defined"* error
+`.clangd` is configurated to ignore `-G0` flag and suppress some erros that are caused by conflicts with `oslib`
 
 # Compiling
 Install the PSP SDK with `setup.sh` and run `build.sh`. You should get the `EBOOT.PBP` file on `build/` folder

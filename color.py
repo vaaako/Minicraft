@@ -34,7 +34,7 @@ def desaturate(rgb, amount=0.4):
 
 def format_rgba(rgb, alpha=255):
 	if rgb is None:
-		return "RGBA(0, 0, 0, 0), // transparent"
+		return "RGBA(  0,   0,   0,   0),"
 	r, g, b = rgb
 	return f"RGBA({r:3}, {g:3}, {b:3}, {alpha})"
 

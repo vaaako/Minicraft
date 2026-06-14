@@ -77,7 +77,7 @@ void Player::update(World& world) noexcept {
 				if(this->stamina < this->max_stamina) this->stamina++;
 			}
 		}
-	}
+	} 
 
 	// Animation
 	if(xa != 0 || ya != 0) this->moving = this->move(world, xa, ya);
