@@ -20,32 +20,37 @@ Player::Player() noexcept {
 	};
 }
 
-void Player::update() noexcept {
-	this->moving = false;
-
+void Player::update(const World& world) noexcept {
 	// Left-right first so if up/down and left/right are held together
 	// the up/down sprite will be rendered
 
+	this->moving = false;
+	s32 xa = 0;
+	s32 ya = 0;
+
 	if(osl_pad.held.left) {
-		this->x -= this->speed;
+		xa -= this->speed;
 		this->dir = Mob::Direction::Left;
-		this->moving = true;
 
 	} else if(osl_pad.held.right) {
-		this->x += this->speed;
+		xa = this->speed;
 		this->dir = Mob::Direction::Right;
 		this->moving = true;
 	}
 
 	if(osl_pad.held.up) {
-		this->y -= this->speed;
+		ya = -this->speed;
 		this->dir = Mob::Direction::Up;
 		this->moving = true;
 
 	} else if(osl_pad.held.down) {
-		this->y += this->speed;
+		ya = this->speed;
 		this->dir = Mob::Direction::Down;
 		this->moving = true;
+	}
+
+	if(xa != 0 || ya != 0) {
+		this->moving = this->move(world, xa, ya);
 	}
 
 	if(this->moving) this->anim_timer = (this->anim_timer + 1) & 255; // wraps 0-255

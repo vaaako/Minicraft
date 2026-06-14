@@ -6,6 +6,6 @@ class Player : public Mob {
 	public:
 		Player() noexcept;
 
-		void update() noexcept override;
+		void update(const World& world) noexcept override;
 		void draw(Renderer& renderer) noexcept override;
 };

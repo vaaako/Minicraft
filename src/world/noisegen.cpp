@@ -1,8 +1,8 @@
 #include "world/noisegen.hpp"
+#include "world/worldgen.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/level/LevelGen.cpp
 
-Random* NoiseGen::random = nullptr;
 
 NoiseGen::NoiseGen(const u32 w, const u32 h, const u32 feature_size) noexcept
 	: w(w), h(h), width_minus_one(w-1), height_minus_one(h-1) {
@@ -13,7 +13,7 @@ NoiseGen::NoiseGen(const u32 w, const u32 h, const u32 feature_size) noexcept
 	// Seed the corners of the grid at every feature_size interval
 	for(u32 y = 0; y < h; y += feature_size) {
 		for(u32 x = 0; x < w; x += feature_size) {
-			this->set_sample(x, y, NoiseGen::random->next_float() * 2 - 1);
+			this->set_sample(x, y, WorldGen::random->next_float() * 2 - 1);
 		}
 	}
 
@@ -39,7 +39,7 @@ NoiseGen::NoiseGen(const u32 w, const u32 h, const u32 feature_size) noexcept
 				const float c = this->sample(x, y + step_size);
 				const float d = this->sample(x + step_size, y + step_size);
 
-				const float e = (a + b + c + d) / 4.0f + (NoiseGen::random->next_float() * 2 - 1) * step_scale;
+				const float e = (a + b + c + d) / 4.0f + (WorldGen::random->next_float() * 2 - 1) * step_scale;
 				this->set_sample(x + half_step, y + half_step, e);
 			}
 		}
@@ -57,8 +57,8 @@ NoiseGen::NoiseGen(const u32 w, const u32 h, const u32 feature_size) noexcept
 				const float e = this->sample(x + half_step, y - half_step);
 				const float f = this->sample(x - half_step, y + half_step);
 
-				const float h_val = (a + b + d + e) / 4.0f + (NoiseGen::random->next_float() * 2 - 1) * step_scale;
-				const float g     = (a + c + d + f) / 4.0f + (NoiseGen::random->next_float() * 2 - 1) * step_scale;
+				const float h_val = (a + b + d + e) / 4.0f + (WorldGen::random->next_float() * 2 - 1) * step_scale;
+				const float g     = (a + c + d + f) / 4.0f + (WorldGen::random->next_float() * 2 - 1) * step_scale;
 
 				this->set_sample(x + half_step, y, h_val);
 				this->set_sample(x, y + half_step, g);

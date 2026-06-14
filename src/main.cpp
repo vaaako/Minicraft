@@ -35,7 +35,6 @@ int main() {
 	NoiseGen::random = new Random();
 
 	Player player = Player();
-	player.speed = 4;
 	Renderer renderer = Renderer("assets/sprites/spritesheet.png");
 
 	World world = World();
@@ -70,6 +69,7 @@ int main() {
 				const s32 tile_x = start_x + x;
 				const s32 tile_y = start_y + y;
 
+				// NOTE: switch-case because is faster than vtable lookup
 				switch (world.map.get_tile(tile_x, tile_y)) {
 					case Tile::TILE_GRASS:
 						GrassTile::render(renderer, world, tile_x, tile_y);
@@ -99,7 +99,7 @@ int main() {
 			}
 		}
 		renderer.set_offset(0, 0);
-		player.update();
+		player.update(world);
 		player.draw(renderer);
 	
 

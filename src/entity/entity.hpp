@@ -3,19 +3,27 @@
 #include "gfx/renderer.hpp"
 #include "gfx/sprite.hpp" // Just "sprite.hpp" doesn't work on lsp for some reason
 #include "psptypes.h"
+#include "world/world.hpp"
 
 // Interactable
 class Entity {
 	public:
 		// World position
 		u32 x, y;
+		// Collision radius
+		u32 xr = 6, yr = 6;
+		bool can_swim = true;
 
 	public:
 		Entity() noexcept = default;
 		virtual ~Entity() = default;
 
-		virtual void update() noexcept = 0;
+		virtual void update(const World& world) noexcept = 0;
 		virtual void draw(Renderer& renderer) noexcept = 0;
+
+		bool move(const World& world, const s32 xa, const s32 ya) noexcept;
+		// Check if trying to move to a tile
+		bool move2(const World& world, const s32 xa, const s32 ya) noexcept;
 
 		// Returns current animation frame based on timer and speed
 		u32 get_anim_frame(const u32 frame_count) const;

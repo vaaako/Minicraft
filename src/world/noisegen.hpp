@@ -1,14 +1,10 @@
 #pragma once
 
-#include "math/random.hpp"
 #include "psptypes.h"
 
 // Generates terrain noise using the diamond-square algorithm
 class NoiseGen {
 	public:
-		// Share same random object
-		static Random* random;
-
 		// Raw noise values, one float per tile position
 		float* values;
 

@@ -6,6 +6,8 @@
 #include <cstring>
 #include <oslib/oslib.h>
 
+Random* WorldGen::random = nullptr;
+
 WorldGen::WorldGen(const u32 w, const u32 h) noexcept : w(w), h(h) {}
 
 MapData WorldGen::create_and_validate_top_map() noexcept {
@@ -89,16 +91,16 @@ MapData WorldGen::create_top_map() const noexcept {
 	// Scatter sand patches across grass tiles.
 	// This generates organic and irregular sand points
 	for(u32 i = 0; i < w * h / 2800; i++) { // How many sand center there is
-		const s32 xs = NoiseGen::random->next_int(w);
-		const s32 ys = NoiseGen::random->next_int(h);
+		const s32 xs = WorldGen::random->next_int(w);
+		const s32 ys = WorldGen::random->next_int(h);
 		// Groups around this center
 		for(u32 k = 0; k < 10; k++) {
-			const s32 x = xs + NoiseGen::random->next_int(21) - 10; // Dislocate up to 10 tiles
-			const s32 y = ys + NoiseGen::random->next_int(21) - 10;
+			const s32 x = xs + WorldGen::random->next_int(21) - 10; // Dislocate up to 10 tiles
+			const s32 y = ys + WorldGen::random->next_int(21) - 10;
 			// Random points on sub-patches
 			for(u32 j = 0; j < 100; j++) {
-				const s32 xo = x + NoiseGen::random->next_int(5) - NoiseGen::random->next_int(5);
-				const s32 yo = y + NoiseGen::random->next_int(5) - NoiseGen::random->next_int(5);
+				const s32 xo = x + WorldGen::random->next_int(5) - WorldGen::random->next_int(5);
+				const s32 yo = y + WorldGen::random->next_int(5) - WorldGen::random->next_int(5);
 				// 3x3 square around each point
 				for(s32 yy = yo - 1; yy <= yo + 1; yy++) {
 					for(s32 xx = xo - 1; xx <= xo + 1; xx++) {
@@ -114,12 +116,12 @@ MapData WorldGen::create_top_map() const noexcept {
 
 	// Scatter tree patches across grass tiles
 	for(u32 i = 0; i < w * h / 400; i++) {
-		const u32 x = NoiseGen::random->next_int(w);
-		const u32 y = NoiseGen::random->next_int(h);
+		const u32 x = WorldGen::random->next_int(w);
+		const u32 y = WorldGen::random->next_int(h);
 		// Tree points
 		for(u32 j = 0; j < 200; j++) {
-			const s32 xx = x + NoiseGen::random->next_int(15) - NoiseGen::random->next_int(15);
-			const s32 yy = y + NoiseGen::random->next_int(15) - NoiseGen::random->next_int(15);
+			const s32 xx = x + WorldGen::random->next_int(15) - WorldGen::random->next_int(15);
+			const s32 yy = y + WorldGen::random->next_int(15) - WorldGen::random->next_int(15);
 			if((xx >= 0 && yy >= 0) && (xx < w && yy < h)) {
 				if(tiles[xx + yy * w] == Tile::TILE_GRASS)
 					tiles[xx + yy * w] = Tile::TILE_TREE;
@@ -129,19 +131,19 @@ MapData WorldGen::create_top_map() const noexcept {
 
 	// Scatter flower patches across grass tiles
 	for(u32 i = 0; i < w * h / 400; i++) {
-		const u32 x = NoiseGen::random->next_int(w);
-		const u32 y = NoiseGen::random->next_int(h);
+		const u32 x = WorldGen::random->next_int(w);
+		const u32 y = WorldGen::random->next_int(h);
 
 		// Each patch has a fixed base color, with random variation per flower
-		const u32 col = NoiseGen::random->next_int(4);
+		const u32 col = WorldGen::random->next_int(4);
 		for(u32 j = 0; j < 30; j++) {
-			const s32 xx = x + NoiseGen::random->next_int(5) - NoiseGen::random->next_int(5);
-			const s32 yy = y + NoiseGen::random->next_int(5) - NoiseGen::random->next_int(5);
+			const s32 xx = x + WorldGen::random->next_int(5) - WorldGen::random->next_int(5);
+			const s32 yy = y + WorldGen::random->next_int(5) - WorldGen::random->next_int(5);
 			if((xx >= 0 && yy >= 0) && (xx < w && yy < h)) {
 				if(tiles[xx + yy * w] == Tile::TILE_GRASS) {
 					tiles[xx + yy * w] = Tile::TILE_FLOWER;
 					// Store color in data array: low 4 bits = base col, high 4 bits = variation
-					data[xx + yy * w] = (u8)(col + NoiseGen::random->next_int(4) * 16);
+					data[xx + yy * w] = (u8)(col + WorldGen::random->next_int(4) * 16);
 				}
 			}
 		}
@@ -150,8 +152,8 @@ MapData WorldGen::create_top_map() const noexcept {
 	// Place cactus randomly on sand tiles
 	for(u32 i = 0; i < w * h / 100; i++) {
 		// Always inside the range, no need to check
-		const u32 xx = NoiseGen::random->next_int(w);
-		const u32 yy = NoiseGen::random->next_int(h);
+		const u32 xx = WorldGen::random->next_int(w);
+		const u32 yy = WorldGen::random->next_int(h);
 		if(tiles[xx + yy * w] == Tile::TILE_SAND) {
 			tiles[xx + yy * w] = Tile::TILE_CACTUS;
 		}
@@ -162,8 +164,8 @@ MapData WorldGen::create_top_map() const noexcept {
 	u32 i = 0;
 	const u32 repeats = w * h / 100; // Tries, avoid infinite loop
 	while(i < repeats) {
-		const s32 x = NoiseGen::random->next_int(w - 2) + 1;
-		const s32 y = NoiseGen::random->next_int(h - 2) + 1;
+		const s32 x = WorldGen::random->next_int(w - 2) + 1;
+		const s32 y = WorldGen::random->next_int(h - 2) + 1;
 
 		// Check if all 8 neighbors and center are rock
 		bool valid = true;

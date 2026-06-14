@@ -1,11 +1,15 @@
 #pragma once
 
+#include "math/random.hpp"
 #include "psptypes.h"
 #include "world/mapdata.hpp"
 
 // Generates terrain noise and world map using the diamond-square algorithm
 class WorldGen {
 	public:
+		// Share same random object
+		static Random* random;
+
 		WorldGen(const u32 w, const u32 h) noexcept;
 		~WorldGen() noexcept = default;
 
