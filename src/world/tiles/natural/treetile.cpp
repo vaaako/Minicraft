@@ -6,23 +6,23 @@
 
 void TreeTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
-		RGBA(  0,  51,   0, 255), // idx 0: 10
-		RGBA(  0, 153,   0, 255), // idx 1: 30
-		RGBA( 51, 255,  51, 255), // idx 2: 151
+		RGBA( 11,  42,  11, 255), // idx 0: 10
+		RGBA( 35, 127,  35, 255), // idx 1: 30
+		RGBA( 98, 221,  98, 255), // idx 2: 151
 		RGBA(  0,   0,   0,   0)  // idx 3: -1 (render grass below)
 	};
 
 	const Palette bark_col1 = Palette {
-		RGBA(  0,  51,   0, 255), // idx 0: 10
-		RGBA(  0, 153,   0, 255), // idx 1: 30
-		RGBA(204, 153,   0, 255), // idx 2: 430
+		RGBA( 11,  42,  11, 255), // idx 0: 10
+		RGBA( 35, 127,  35, 255), // idx 1: 30
+		RGBA(182, 151,  60, 255), // idx 2: 430
 		RGBA(  0,   0,   0,   0)  // idx 3: -1 (render grass below)
 	};
 
 	const Palette bark_col2 = Palette {
-		RGBA(  0,  51,   0, 255), // idx 0: 10
-		RGBA(  0, 153,   0, 255), // idx 1: 30
-		RGBA(153, 102,   0, 255), // idx 2: 320
+		RGBA( 11,  42,  11, 255), // idx 0: 10
+		RGBA( 35, 127,  35, 255), // idx 1: 30
+		RGBA(133, 103,  42, 255), // idx 2: 320
 		RGBA(  0,   0,   0,   0)  // idx 3: -1 (render grass below)
 	};
 

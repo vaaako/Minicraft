@@ -7,17 +7,17 @@
 
 void RockTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
-		RGBA(204, 204, 204, 255), // idx 0: 444
-		RGBA(204, 204, 204, 255), // idx 1: 444
+		RGBA(203, 203, 203, 255), // idx 0: 444
+		RGBA(203, 203, 203, 255), // idx 1: 444
 		RGBA(153, 153, 153, 255), // idx 2: 333
-		RGBA(153, 153, 153, 255), // idx 3: 333
+		RGBA(153, 153, 153, 255)  // idx 3: 333
 	};
 
 	const Palette trans_pal = Palette {
-		RGBA( 51,  51,  51, 255), // idx 0: 111
-		RGBA(204, 204, 204, 255), // idx 1: 444
+		RGBA( 50,  50,  50, 255), // idx 0: 111
+		RGBA(203, 203, 203, 255), // idx 1: 444
 		RGBA(255, 255, 255, 255), // idx 2: 555
-		RGBA(153, 102, 102, 255), // idx 3: 322 (dirt color)
+		world.DIRT_COLOR
 	};
 
 	// check cardinal neighbors

@@ -6,24 +6,24 @@
 
 void WaterTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) {
 	const Palette col_pal = Palette {
-		RGBA(  0,   0, 255, 255), // idx 0: 5
-		RGBA(  0,   0, 255, 255), // idx 1: 5
-		RGBA( 51,  51, 255, 255), // idx 2: 115
-		RGBA( 51,  51, 255, 255)  // idx 3: 115
+		RGBA( 11,  11, 164, 255), // idx 0: 5
+		RGBA( 11,  11, 164, 255), // idx 1: 5
+		RGBA( 60,  60, 182, 255), // idx 2: 115
+		RGBA( 60,  60, 182, 255)  // idx 3: 115
 	};
 
 	const Palette trans_dirt_pal = Palette{
-		RGBA(  0,   0, 153, 255), // idx 0: 3
-		RGBA(  0,   0, 255, 255), // idx 1: 5
-		RGBA(102,  51,  51, 255), // idx 2: dirtcolor - 111
-		RGBA(153, 102, 102, 255)  // idx 3: dirtcolor
+		RGBA(  6,   6,  98, 255), // idx 0: 3
+		RGBA( 11,  11, 164, 255), // idx 1: 5
+		RGBA( 87,  57,  57, 255), // idx 2: dirtcolor - 111
+		world.DIRT_COLOR
 	};
 
 	const Palette trans_sand_pal = Palette {
-		RGBA(  0,   0, 153, 255), // idx 0: 3
-		RGBA(  0,   0, 255, 255), // idx 1: 5
-		RGBA(204, 204,   0, 255), // idx 2: sandcolor - 110
-		RGBA(255, 255,   0, 255)  // idx 3: sandcolor
+		RGBA(  6,   6,  98, 255), // idx 0: 3
+		RGBA( 11,  11, 164, 255), // idx 1: 5
+		RGBA(194, 194,  72, 255), // idx 2: sandcolor - 110
+		world.SAND_COLOR
 	};
 
 	// check if each neighbor connects to grass

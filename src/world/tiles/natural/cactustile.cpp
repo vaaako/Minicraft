@@ -6,9 +6,9 @@
 
 void CactusTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
-		RGBA(  0, 102,  0, 255), // idx 0: 20
-		RGBA(  0, 204,  0, 255), // idx 1: 40
-		RGBA(  0, 255,  0, 255), // idx 2: 50
+		RGBA( 23,  84,  23, 255), // idx 0: 20
+		RGBA( 47, 170,  47, 255), // idx 1: 40
+		RGBA( 59, 212,  59, 255), // idx 2: 50
 		RGBA(  0,   0,  0,   0), // idx 3: -1 (render sand below)
 	};
 
@@ -16,8 +16,6 @@ void CactusTile::render(Renderer& renderer, const World& world, const s32 x, con
 	SandTile::render(renderer, world, x, y);
 
 	Sprite s;
-	s.x = 0;
-	s.y = 0;
 	s.w = 1;
 	s.h = 1;
 	s.palette = col_pal;

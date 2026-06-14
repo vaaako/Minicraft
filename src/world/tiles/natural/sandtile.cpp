@@ -5,16 +5,16 @@
 
 void SandTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
-		RGBA(255, 255, 102, 255), // idx 0: sandcolor + 2
+		RGBA(247, 247, 156, 255), // idx 0: sandcolor + 2
 		world.SAND_COLOR,         // idx 1: sandcolor
-		RGBA(204, 204, 0, 255),   // idx 2: sandcolor - 110
-		RGBA(204, 204, 0, 255)    // idx 3: sandcolor - 110
+		RGBA(194, 194,  72, 255),   // idx 2: sandcolor - 110
+		RGBA(194, 194,  72, 255)   // idx 3: sandcolor - 110
 	};
 
 	const Palette trans_pal = Palette {
-		RGBA(204, 204, 0, 255), // idx 0: sandcolor - 110
+		RGBA(194, 194,  72, 255), // idx 0: sandcolor - 110
 		world.SAND_COLOR,       // idx 1: sandcolor
-		RGBA(204, 204, 0, 255), // idx 2: sandcolor - 110
+		RGBA(194, 194,  72, 255) , // idx 2: sandcolor - 110
 		world.DIRT_COLOR        // idx 3: dirtcolor
 	};
 

@@ -8,7 +8,7 @@ void StairsTile::render(Renderer& renderer, const World& world, const s32 x, con
 		world.DIRT_COLOR, // idx 0: dirtycolor
 		RGBA(  0,   0,   0, 255), // idx 1: 0
 		RGBA(153, 153, 153, 255), // idx 2: 333
-		RGBA(204, 204, 204, 255), // idx 3: 444
+		RGBA(203, 203, 203, 255), // idx 3: 444
 	};
 
 	// xt = 0 for stairs down, 2 for stairs up

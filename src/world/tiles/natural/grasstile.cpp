@@ -6,17 +6,17 @@
 
 void GrassTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
-		RGBA( 51, 204,  51, 255), // idx 0: 141
-		RGBA( 51, 204,  51, 255), // idx 1: 141
-		RGBA(102, 255, 102, 255), // idx 2: 252
-		RGBA(102, 255, 102, 255), // idx 3: 252
+		RGBA( 86, 178,  86, 255), // idx 0: 141
+		RGBA( 86, 178,  86, 255), // idx 1: 141
+		RGBA(137, 229, 137, 255), // idx 2: 252
+		RGBA(137, 229, 137, 255), // idx 3: 252
 	};
 
 	const Palette transition_pal = Palette {
-		RGBA(  0, 153,   0, 255), // idx 0: 30
-		RGBA( 51, 204,  51, 255), // idx 1: 141
-		RGBA(102, 255, 102, 255), // idx 2: 252
-		RGBA(153, 102, 102, 255), // idx 3: 322
+		RGBA( 35, 127,  35, 255), // idx 0: 30
+		RGBA( 86, 178,  86, 255), // idx 1: 141
+		RGBA(137, 229, 137, 255), // idx 2: 252
+		RGBA(138, 108, 108, 255), // idx 3: 322
 	};
 
 	// returns true if the neighboring tile should not show a grass border transition
