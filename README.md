@@ -1,5 +1,10 @@
+# TODO
+- Instead of saturation inside colorize, put saturation on script
+
 # Beetleventure
 A [Minicraft](https://en.wikipedia.org/wiki/Minicraft) inspired game made from scratch for the PSP
+
+This code is **heavily** inspired by the original port on [konchunas/minecraft-psp](https://github.com/konchunas/minicraft-psp)
 
 # Project files
 - `setup.sh`: Install PSP SDK using [PSPDEV](https://github.com/pspdev/pspdev)
@@ -13,7 +18,6 @@ Install the PSP SDK with `setup.sh` and run `build.sh`. You should get the `EBOO
 
 # Some notes about the code
 **Inspiration**
-This code is heavily inspired by the original port on [konchunas/minecraft-psp](https://github.com/konchunas/minicraft-psp)
 
 **Colors**
 Colorization has a more intuitive system, making the colors a bit more saturated

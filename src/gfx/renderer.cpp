@@ -47,30 +47,12 @@ OSL_IMAGE* Renderer::get_colorized(const u32 tx, const u32 ty, const u32 tw, con
 	oslLockImage(this->sheet);
 	oslLockImage(result);
 
-	// Desaturate: mix color with its grayscale equivalent
-	auto desaturate = [](const u32 color, const float amount) -> u32 {
-		const u8 r = (color >>  0) & 0xFF;
-		const u8 g = (color >>  8) & 0xFF;
-		const u8 b = (color >> 16) & 0xFF;
-		const u8 a = (color >> 24) & 0xFF;
-		// calculate luminance
-		const u8 gray = (u8)(r * 0.299f + g * 0.587f + b * 0.114f);
-		// mix original with gray
-		const u8 nr = (u8)(r * (1 - amount) + gray * amount);
-		const u8 ng = (u8)(g * (1 - amount) + gray * amount);
-		const u8 nb = (u8)(b * (1 - amount) + gray * amount);
-		return RGBA(nr, ng, nb, a);
-	};
-
 	// Colorize pixels
 	for(u32 y = 0; y < th; y++) {
 		for(u32 x = 0; x < tw; x++) {
 			const u32 pixel = oslGetImagePixel(this->sheet, tx + x, ty + y); // Get color index
 			const u8 idx = Palette::pixel_to_index(pixel);
-			// oslSetImagePixel(result, x, y, palette.colors[idx]);
-
-			const u32 colorized = palette.colors[idx];
-			oslSetImagePixel(result, x, y, desaturate(colorized, 0.4f)); // 0.4 = 40% desaturated
+			oslSetImagePixel(result, x, y, palette.colors[idx]);
 		}
 	}
 

@@ -12,12 +12,15 @@ class Mob : public Entity {
 			Left
 		};
 
+	public:
+		s8 health = this->max_health;
+	
+	public:
 		Mob() noexcept = default;
 
-		u32 speed = 1;
 	protected:
-		u32 max_health;
-		s32 health;
+		u8 max_health = 10;
+		u8 speed = 1;
 		Mob::Direction dir = Mob::Direction::Down;
 		bool moving = false;
 };

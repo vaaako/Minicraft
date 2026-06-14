@@ -21,6 +21,17 @@ def color_get(d):
 
 	return lut[r * 36 + g * 6 + b] # lookup
 
+def desaturate(rgb, amount=0.4):
+	if rgb is None: return None
+	r, g, b = rgb
+	# calculate luminance
+	gray = int(r * 0.299 + g * 0.587 + b * 0.114)
+	# mix original with gray
+	nr = int(r * (1 - amount) + gray * amount)
+	ng = int(g * (1 - amount) + gray * amount)
+	nb = int(b * (1 - amount) + gray * amount)
+	return (nr, ng, nb)
+
 def format_rgba(rgb, alpha=255):
 	if rgb is None:
 		return "RGBA(0, 0, 0, 0), // transparent"
@@ -32,7 +43,9 @@ a, b, c, d = [int(v.strip()) for v in values.split(",")]
 
 print("\nPalette pal = Palette {")
 for i, val in enumerate([a, b, c, d]):
-	rgba = format_rgba(color_get(val))
+	rgb = color_get(val)
+	rgb = desaturate(rgb)
+	rgba = format_rgba(rgb)
 	print(f"\t{rgba}, // idx {i}: {val}")
 print("};")
 

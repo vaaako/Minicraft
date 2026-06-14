@@ -13,10 +13,10 @@ Player::Player() noexcept {
 	this->sprite.h = 2;
 	this->sprite.scale = 1; // x2
 	this->sprite.palette = {
-		RGBA(0, 0, 0, 0), // idx 0: -1
-		RGBA( 51,   0,   0, 255), // idx 1: 100 = outline
-		RGBA(102, 102,   0, 255), // idx 2: 220 = cloth
-		RGBA(255, 153, 102, 255), // idx 3: 532 = skin
+		RGBA(  0,   0,   0,   0), // idx 0: -1
+		RGBA( 36,   6,   6, 255), // idx 1: 100 = outline
+		RGBA( 97,  97,  36, 255), // idx 2: 220 = cloth
+		RGBA(223, 162, 132, 255), // idx 3: 532 = skin
 	};
 }
 
@@ -57,6 +57,33 @@ void Player::update(const World& world) noexcept {
 }
 
 void Player::draw(Renderer& renderer) noexcept {
+	// Draw ui
+	Sprite s;
+	s.x = 0;
+	s.y = 12; // heart sprite
+	s.w = 1;
+	s.h = 1;
+
+	const s32 bottom = Dimensions::PSP_HEIGHT2 - 16;
+
+	for(u32 i = 0; i < 10; i++) {
+		// hearts
+		s.x = 0; s.y = 12;
+		s.palette = (i < this->health) ? this->heart_full : this->heart_empty;
+		renderer.draw(s, i * 8, bottom);
+
+		// stamina
+		s.x = 1; s.y = 12;
+		if(this->stamina_recharge_delay > 0) {
+			// pulsing when recharging
+			s.palette = (this->stamina_recharge_delay / 4 % 2 == 0)
+				? this->stamina_recharge_pal : this->stamina_empty;
+		} else {
+			s.palette = (i < this->stamina) ? this->stamina_full : this->stamina_empty;
+		}
+		renderer.draw(s, i * 8, bottom + 8);
+	}
+
 	// Sprite column in the sheet depends on direction and animation frame
 	
 	// 0 = down, 1 = up, 2 = side1, 3 = side2
