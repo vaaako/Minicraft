@@ -18,3 +18,6 @@ This code is heavily inspired by the original port on [konchunas/minecraft-psp](
 **Tiles**
 In this case, I'm not using inheritance to avoid lookups in the vtable for multiple tiles in the scene per frame. The [`World`](src/worldgen/world.cpp) class iterates over visible tiles and run a switch-case instead to render the tiles
 
+**Water Animation**
+Water animation is a bit different from the original port
+

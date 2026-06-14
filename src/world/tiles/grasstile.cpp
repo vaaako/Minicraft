@@ -4,14 +4,14 @@
 // https://github.com/konchunas/minicraft-psp/blob/master/level/tile/GrassTile.cpp
 
 void GrassTile::render(Renderer& renderer, const MapData& map, const s32 x, const s32 y) {
-	Palette col_pal = Palette {
+	const Palette col_pal = Palette {
 		RGBA( 51, 204,  51, 255), // idx 0: 141
 		RGBA( 51, 204,  51, 255), // idx 1: 141
 		RGBA(102, 255, 102, 255), // idx 2: 252
 		RGBA(102, 255, 102, 255), // idx 3: 252
 	};
 
-	Palette transition_pal = Palette {
+	const Palette transition_pal = Palette {
 		RGBA(  0, 153,   0, 255), // idx 0: 30
 		RGBA( 51, 204,  51, 255), // idx 1: 141
 		RGBA(102, 255, 102, 255), // idx 2: 252

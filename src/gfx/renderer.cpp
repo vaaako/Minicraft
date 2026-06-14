@@ -3,14 +3,21 @@
 #include "drawing.h"
 #include "gfx/sprite.hpp"
 
-// Using (WIDTH / 2) and (HEIGHT / 2) to make a zoom effect
+u64 Renderer::tick = 0;
+
+// NOTE: Using (WIDTH / 2) and (HEIGHT / 2) to make a zoom effect
 
 Renderer::Renderer(const char* path) noexcept {
 	this->buffer = oslCreateImage(Dimensions::PSP_WIDTH2, Dimensions::PSP_HEIGHT2,
-		OSL_IN_RAM, OSL_PF_8888 // IN RAM for operations like flip
+		OSL_IN_RAM, // Can change to VRAM, but i dont think is safe
+		OSL_PF_8888 // IN RAM for operations like flip
 	);
 
-	this->sheet = oslLoadImageFilePNG(const_cast<char*>(path), OSL_IN_RAM, OSL_PF_8888);
+	this->sheet = oslLoadImageFilePNG(
+		const_cast<char*>(path),
+		OSL_IN_RAM,
+		OSL_PF_4444 // 16-bits, Sprites are black and white
+	);
 }
 
 Renderer::~Renderer() noexcept {
@@ -32,7 +39,10 @@ OSL_IMAGE* Renderer::get_colorized(const u32 tx, const u32 ty, const u32 tw, con
 	}
 
 	// Get sprite
-	OSL_IMAGE* result = oslCreateImage(tw, th, OSL_IN_RAM, OSL_PF_8888);
+	OSL_IMAGE* result = oslCreateImage(tw, th,
+		OSL_IN_VRAM, // Since never stored, store on VRAM for fast access
+		OSL_PF_8888
+	);
 
 	oslLockImage(this->sheet);
 	oslLockImage(result);
@@ -99,6 +109,8 @@ void Renderer::draw(const Sprite& sprite, const u32 x, const u32 y) noexcept {
 }
 
 void Renderer::flush() noexcept {
+	Renderer::tick++;
+
 	oslUnlockImage(this->buffer);
 	// Make it zoom on the sreen
 	this->buffer->stretchX = Dimensions::PSP_WIDTH; // scale x2

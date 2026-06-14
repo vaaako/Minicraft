@@ -4,6 +4,8 @@
 #include "world/mapdata.hpp"
 #include "world/noisegen.hpp"
 #include "world/tiles/grasstile.hpp"
+#include "world/tiles/rocktile.hpp"
+#include "world/tiles/watertile.hpp"
 #include "world/worldgen.hpp"
 #include <pspkernel.h>
 #include <pspdebug.h>
@@ -63,8 +65,17 @@ int main() {
 			for(s32 x = 0; x < (Dimensions::PSP_WIDTH2  / 16) + 1; x++) {
 				const s32 tile_x = start_x + x;
 				const s32 tile_y = start_y + y;
-				if(map.get_tile(tile_x, tile_y) == Tile::TILE_GRASS) {
-					GrassTile::render(renderer, map, tile_x, tile_y);
+
+				switch (map.get_tile(tile_x, tile_y)) {
+					case Tile::TILE_GRASS:
+						GrassTile::render(renderer, map, tile_x, tile_y);
+						break;
+					case Tile::TILE_WATER:
+						WaterTile::render(renderer, map, tile_x, tile_y);
+						break;
+					case Tile::TILE_ROCK:
+						RockTile::render(renderer, map, tile_x, tile_y);
+						break;
 				}
 			}
 		}

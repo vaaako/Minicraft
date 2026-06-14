@@ -8,9 +8,12 @@
 class Renderer {
 	public:
 		// Maximum number of sprites cached until start deleting begin
-		static constexpr u8 MAX_CACHED = 16;
+		static constexpr u8 MAX_CACHED = 255; // 64klb
 		// Individual tile size in the sprite sheet
 		static constexpr u8 TILE_SIZE = 8;
+
+		// Global tick for animations
+		static u64 tick; // billions years to overflow
 
 		Renderer(const char* path) noexcept;
 		~Renderer() noexcept;
