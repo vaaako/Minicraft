@@ -1,4 +1,5 @@
 #include "world/mapdata.hpp"
+#include "world/tiles/tile.hpp"
 
 MapData::~MapData() noexcept {
 	delete[] this->tiles;

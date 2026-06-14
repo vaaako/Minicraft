@@ -1,9 +1,10 @@
-#include "world/tiles/grasstile.hpp"
+#include "world/tiles/natural/grasstile.hpp"
 #include "gfx/pallete.hpp"
+#include "world/tiles/tile.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/level/tile/GrassTile.cpp
 
-void GrassTile::render(Renderer& renderer, const MapData& map, const s32 x, const s32 y) noexcept {
+void GrassTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
 		RGBA( 51, 204,  51, 255), // idx 0: 141
 		RGBA( 51, 204,  51, 255), // idx 1: 141
@@ -18,11 +19,17 @@ void GrassTile::render(Renderer& renderer, const MapData& map, const s32 x, cons
 		RGBA(153, 102, 102, 255), // idx 3: 322
 	};
 
+	// returns true if the neighboring tile should not show a grass border transition
+	auto connects_to_grass = [&](const s32 tx, const s32 ty) {
+		const u8 t = world.map.get_tile(tx, ty);
+		return t == Tile::TILE_GRASS || t == Tile::TILE_TREE || t == Tile::TILE_FLOWER;
+	};
+
 	// check if each neighbor connects to grass
-	const bool u = map.get_tile(x, y - 1) != Tile::TILE_GRASS; // up
-	const bool d = map.get_tile(x, y + 1) != Tile::TILE_GRASS; // down
-	const bool l = map.get_tile(x - 1, y) != Tile::TILE_GRASS; // left
-	const bool r = map.get_tile(x + 1, y) != Tile::TILE_GRASS; // right
+	const bool u = !connects_to_grass(x, y - 1); // up
+	const bool d = !connects_to_grass(x, y + 1); // down
+	const bool l = !connects_to_grass(x - 1, y); // left
+	const bool r = !connects_to_grass(x + 1, y); // right
 
 	Sprite s;
 	s.x = 0;

@@ -1,0 +1,8 @@
+#pragma once
+
+#include "gfx/renderer.hpp"
+#include "world/world.hpp"
+
+struct RockTile {
+	static void render(Renderer& renderer, const World& map, const s32 x, const s32 y) noexcept;
+};

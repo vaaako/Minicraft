@@ -9,7 +9,7 @@
 // 3 = white
 // Alpha 0 = transparent
 struct Palette {
-	int colors[4];
+	s32 colors[4]; // 'int' to avoid explicit convertion
 
 	// Pixel index (0, 1, 2 or 3)
 	static inline u8 pixel_to_index(const u32 pixel) noexcept {

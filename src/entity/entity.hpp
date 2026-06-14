@@ -27,8 +27,6 @@ class Entity {
 	protected:
 		Sprite sprite;
 
-		u32 speed = 1;
-
 		// Animation
 		u32 anim_timer = 0; // Counts ticks before switching frame
 		u32 anim_speed = 3; // bit shift: 4 = slow, 3 = medium, 2 = fast

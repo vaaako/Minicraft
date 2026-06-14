@@ -1,0 +1,95 @@
+#include "world/tiles/natural/treetile.hpp"
+#include "world/tiles/natural/grasstile.hpp"
+#include "world/tiles/tile.hpp"
+
+// https://github.com/konchunas/minicraft-psp/blob/master/level/tile/TreeTile.cpp
+
+void TreeTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
+	const Palette col_pal = Palette {
+		RGBA(  0,  51,   0, 255), // idx 0: 10
+		RGBA(  0, 153,   0, 255), // idx 1: 30
+		RGBA( 51, 255,  51, 255), // idx 2: 151
+		RGBA(  0,   0,   0,   0)  // idx 3: -1 (render grass below)
+	};
+
+	const Palette bark_col1 = Palette {
+		RGBA(  0,  51,   0, 255), // idx 0: 10
+		RGBA(  0, 153,   0, 255), // idx 1: 30
+		RGBA(204, 153,   0, 255), // idx 2: 430
+		RGBA(  0,   0,   0,   0)  // idx 3: -1 (render grass below)
+	};
+
+	const Palette bark_col2 = Palette {
+		RGBA(  0,  51,   0, 255), // idx 0: 10
+		RGBA(  0, 153,   0, 255), // idx 1: 30
+		RGBA(153, 102,   0, 255), // idx 2: 320
+		RGBA(  0,   0,   0,   0)  // idx 3: -1 (render grass below)
+	};
+
+	// check cardinal neighbors
+	const bool u  = world.map.get_tile(x,     y - 1) == Tile::TILE_TREE; // up
+	const bool d  = world.map.get_tile(x,     y + 1) == Tile::TILE_TREE; // down
+	const bool l  = world.map.get_tile(x - 1, y    ) == Tile::TILE_TREE; // left
+	const bool r  = world.map.get_tile(x + 1, y    ) == Tile::TILE_TREE; // right
+
+	// check diagonal neighbors
+	const bool ul = world.map.get_tile(x - 1, y - 1) == Tile::TILE_TREE; // up-left
+	const bool ur = world.map.get_tile(x + 1, y - 1) == Tile::TILE_TREE; // up-right
+	const bool dl = world.map.get_tile(x - 1, y + 1) == Tile::TILE_TREE; // down-left
+	const bool dr = world.map.get_tile(x + 1, y + 1) == Tile::TILE_TREE; // down-right
+
+	// render grass underneath first
+	GrassTile::render(renderer, world, x, y);
+
+	Sprite s;
+	s.w = 1;
+	s.h = 1;
+
+	// top-left
+	if(u && ul && l) {
+		s.x = 10;
+		s.y = 1;
+		s.palette = col_pal;
+	} else {
+		s.x = 9;
+		s.y = 0;
+		s.palette = col_pal;
+	}
+	renderer.draw(s, x * 16, y * 16);
+
+	// top-right
+	if(u && ur && r) {
+		s.x = 10;
+		s.y = 2;
+		s.palette = bark_col2;
+	} else {
+		s.x = 10;
+		s.y = 0;
+		s.palette = bark_col1;
+	}
+	renderer.draw(s, x * 16 + 8, y * 16);
+
+	// bottom-left
+	if(d && dl && l) {
+		s.x = 10;
+		s.y = 2;
+		s.palette = bark_col2;
+	} else {
+		s.x = 9;
+		s.y = 1;
+		s.palette = bark_col1;
+	}
+	renderer.draw(s, x * 16, y * 16 + 8);
+
+	// bottom-right
+	if(d && dr && r) {
+		s.x = 10;
+		s.y = 1;
+		s.palette = col_pal;
+	} else {
+		s.x = 10;
+		s.y = 3;
+		s.palette = bark_col2;
+	}
+	renderer.draw(s, x * 16 + 8, y * 16 + 8);
+}

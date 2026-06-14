@@ -1,41 +1,42 @@
-#include "world/tiles/watertile.hpp"
+#include "world/tiles/natural/watertile.hpp"
 #include "gfx/pallete.hpp"
+#include "world/tiles/tile.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/level/tile/WaterTile.cpp
 
-void WaterTile::render(Renderer& renderer, const MapData& map, const s32 x, const s32 y) {
+void WaterTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) {
 	const Palette col_pal = Palette {
 		RGBA(  0,   0, 255, 255), // idx 0: 5
 		RGBA(  0,   0, 255, 255), // idx 1: 5
 		RGBA( 51,  51, 255, 255), // idx 2: 115
-		RGBA( 51,  51, 255, 255), // idx 3: 115
+		RGBA( 51,  51, 255, 255)  // idx 3: 115
 	};
 
 	const Palette trans_dirt_pal = Palette{
 		RGBA(  0,   0, 153, 255), // idx 0: 3
 		RGBA(  0,   0, 255, 255), // idx 1: 5
-		RGBA(102,  51,  51, 255), // idx 2: 322-111 (dirty color: 322)
-		RGBA(153, 102, 102, 255), // idx 3: 322
+		RGBA(102,  51,  51, 255), // idx 2: dirtcolor - 111
+		RGBA(153, 102, 102, 255)  // idx 3: dirtcolor
 	};
 
 	const Palette trans_sand_pal = Palette {
 		RGBA(  0,   0, 153, 255), // idx 0: 3
 		RGBA(  0,   0, 255, 255), // idx 1: 5
-		RGBA(204, 204,   0, 255), // idx 2: 550-110 (sand color: 550)
-		RGBA(255, 255,   0, 255), // idx 3: 550
+		RGBA(204, 204,   0, 255), // idx 2: sandcolor - 110
+		RGBA(255, 255,   0, 255)  // idx 3: sandcolor
 	};
 
 	// check if each neighbor connects to grass
-	const bool u = map.get_tile(x, y - 1) != Tile::TILE_WATER; // up
-	const bool d = map.get_tile(x, y + 1) != Tile::TILE_WATER; // down
-	const bool l = map.get_tile(x - 1, y) != Tile::TILE_WATER; // left
-	const bool r = map.get_tile(x + 1, y) != Tile::TILE_WATER; // right
+	const bool u = world.map.get_tile(x, y - 1) != Tile::TILE_WATER; // up
+	const bool d = world.map.get_tile(x, y + 1) != Tile::TILE_WATER; // down
+	const bool l = world.map.get_tile(x - 1, y) != Tile::TILE_WATER; // left
+	const bool r = world.map.get_tile(x + 1, y) != Tile::TILE_WATER; // right
 
 	// check if each neighbor connects to grass
-	const bool su = u && map.get_tile(x, y - 1) == Tile::TILE_SAND; // up
-	const bool sd = d && map.get_tile(x, y + 1) == Tile::TILE_SAND; // down
-	const bool sl = l && map.get_tile(x - 1, y) == Tile::TILE_SAND; // left
-	const bool sr = r && map.get_tile(x + 1, y) == Tile::TILE_SAND; // right
+	const bool su = u && world.map.get_tile(x, y - 1) == Tile::TILE_SAND; // up
+	const bool sd = d && world.map.get_tile(x, y + 1) == Tile::TILE_SAND; // down
+	const bool sl = l && world.map.get_tile(x - 1, y) == Tile::TILE_SAND; // left
+	const bool sr = r && world.map.get_tile(x + 1, y) == Tile::TILE_SAND; // right
 
 	// Deterministic random variation based on position, avoids flickering
 	const u32 anim = Renderer::tick / 20;

@@ -14,6 +14,7 @@ class Mob : public Entity {
 
 		Mob() noexcept = default;
 
+		u32 speed = 1;
 	protected:
 		u32 max_health;
 		s32 health;

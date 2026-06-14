@@ -3,11 +3,16 @@
 #include "gfx/renderer.hpp"
 #include "world/mapdata.hpp"
 #include "world/noisegen.hpp"
-#include "world/tiles/grasstile.hpp"
-#include "world/tiles/rocktile.hpp"
-#include "world/tiles/sandtile.hpp"
-#include "world/tiles/watertile.hpp"
-#include "world/worldgen.hpp"
+#include "world/tiles/natural/flowertile.hpp"
+#include "world/tiles/natural/stairstile.hpp"
+#include "world/tiles/tile.hpp"
+#include "world/tiles/natural/cactustile.hpp"
+#include "world/tiles/natural/grasstile.hpp"
+#include "world/tiles/natural/rocktile.hpp"
+#include "world/tiles/natural/sandtile.hpp"
+#include "world/tiles/natural/treetile.hpp"
+#include "world/tiles/natural/watertile.hpp"
+#include "world/world.hpp"
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <oslib/oslib.h>
@@ -30,12 +35,10 @@ int main() {
 	NoiseGen::random = new Random();
 
 	Player player = Player();
+	player.speed = 4;
 	Renderer renderer = Renderer("assets/sprites/spritesheet.png");
 
-	WorldGen world_gen = WorldGen(128, 128);
-	MapData map = world_gen.create_and_validate_top_map();
-	// MapData map = world_gen.create_top_map();
-
+	World world = World();
 
 	while(!osl_quit) {
 		oslReadKeys();
@@ -67,18 +70,30 @@ int main() {
 				const s32 tile_x = start_x + x;
 				const s32 tile_y = start_y + y;
 
-				switch (map.get_tile(tile_x, tile_y)) {
+				switch (world.map.get_tile(tile_x, tile_y)) {
 					case Tile::TILE_GRASS:
-						GrassTile::render(renderer, map, tile_x, tile_y);
+						GrassTile::render(renderer, world, tile_x, tile_y);
 						break;
 					case Tile::TILE_WATER:
-						WaterTile::render(renderer, map, tile_x, tile_y);
+						WaterTile::render(renderer, world, tile_x, tile_y);
 						break;
 					case Tile::TILE_ROCK:
-						RockTile::render(renderer, map, tile_x, tile_y);
+						RockTile::render(renderer, world, tile_x, tile_y);
 						break;
 					case Tile::TILE_SAND:
-						SandTile::render(renderer, map, tile_x, tile_y);
+						SandTile::render(renderer, world, tile_x, tile_y);
+						break;
+					case Tile::TILE_TREE:
+						TreeTile::render(renderer, world, tile_x, tile_y);
+						break;
+					case Tile::TILE_CACTUS:
+						CactusTile::render(renderer, world, tile_x, tile_y);
+						break;
+					case Tile::TILE_FLOWER:
+						FlowerTile::render(renderer, world, tile_x, tile_y);
+						break;
+					case Tile::TILE_STAIR_DOWN:
+						StairsTile::render(renderer, world, tile_x, tile_y);
 						break;
 				}
 			}

@@ -1,10 +1,11 @@
-#include "world/tiles/rocktile.hpp"
+#include "world/tiles/natural/rocktile.hpp"
+#include "world/tiles/tile.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/level/tile/RockTile.cpp
 
-// (X: 5, 6, 7) are internal rock tiles, that's the reason of flipping
+// NOTE: (X: 5, 6, 7) are internal rock tiles, that's the reason of flipping
 
-void RockTile::render(Renderer& renderer, const MapData& map, const s32 x, const s32 y) noexcept {
+void RockTile::render(Renderer& renderer, const World& world, const s32 x, const s32 y) noexcept {
 	const Palette col_pal = Palette {
 		RGBA(204, 204, 204, 255), // idx 0: 444
 		RGBA(204, 204, 204, 255), // idx 1: 444
@@ -20,16 +21,16 @@ void RockTile::render(Renderer& renderer, const MapData& map, const s32 x, const
 	};
 
 	// check cardinal neighbors
-	const bool u = map.get_tile(x, y - 1) != Tile::TILE_ROCK; // up
-	const bool d = map.get_tile(x, y + 1) != Tile::TILE_ROCK; // down
-	const bool l = map.get_tile(x - 1, y) != Tile::TILE_ROCK; // left
-	const bool r = map.get_tile(x + 1, y) != Tile::TILE_ROCK; // right
+	const bool u = world.map.get_tile(x, y - 1) != Tile::TILE_ROCK; // up
+	const bool d = world.map.get_tile(x, y + 1) != Tile::TILE_ROCK; // down
+	const bool l = world.map.get_tile(x - 1, y) != Tile::TILE_ROCK; // left
+	const bool r = world.map.get_tile(x + 1, y) != Tile::TILE_ROCK; // right
 
 	// check diagonal neighbors
-	const bool ul = map.get_tile(x - 1, y - 1) != Tile::TILE_ROCK; // up-left
-	const bool dl = map.get_tile(x - 1, y + 1) != Tile::TILE_ROCK; // down-left
-	const bool ur = map.get_tile(x + 1, y - 1) != Tile::TILE_ROCK; // up-right
-	const bool dr = map.get_tile(x + 1, y + 1) != Tile::TILE_ROCK; // down-right
+	const bool ul = world.map.get_tile(x - 1, y - 1) != Tile::TILE_ROCK; // up-left
+	const bool dl = world.map.get_tile(x - 1, y + 1) != Tile::TILE_ROCK; // down-left
+	const bool ur = world.map.get_tile(x + 1, y - 1) != Tile::TILE_ROCK; // up-right
+	const bool dr = world.map.get_tile(x + 1, y + 1) != Tile::TILE_ROCK; // down-right
 
 	Sprite s;
 	s.x = 0;

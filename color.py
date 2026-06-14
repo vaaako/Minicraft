@@ -15,6 +15,10 @@ def color_get(d):
 	r = (d // 100) % 10
 	g = (d //  10) % 10
 	b = d % 10
+
+	if r > 5 or g > 5 or b > 5:
+		raise ValueError(f"Invalid Minicraft color {d}: digits must be 0-5")
+
 	return lut[r * 36 + g * 6 + b] # lookup
 
 def format_rgba(rgb, alpha=255):
