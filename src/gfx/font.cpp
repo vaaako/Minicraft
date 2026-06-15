@@ -1,6 +1,7 @@
 #include "gfx/font.hpp"
 #include <algorithm>
 
+// https://github.com/konchunas/minicraft-psp/blob/master/Font.cpp
 
 const std::string Font::chars = ""  \
 	"ABCDEFGHIJKLMNOPQRSTUVWXYZ      "  \

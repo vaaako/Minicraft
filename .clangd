@@ -1,10 +1,30 @@
 CompileFlags:
+  # clangd keeps resolving from "build" folder
+  # that is why "../" is used
   CompilationDatabase: build
+  Compiler: sdk/bin/psp-g++
+  Add:
+    - "-std=c++17"
+    # Do not assume linux host
+    - "-target"
+    - "mipsel-none-elf"
+    # PSP Macros
+    - "-D_PSP"
+    - "-D__PSP__"
+    - "-DPSP"
+    # Treat sdk/ as the system root
+    - "--sysroot=../sdk"
+    # PSP stdlib
+    - "-isystem"
+    - "../sdk/psp/include/c++/15.2.0"
+    - "-isystem"
+    - "../sdk/psp/include/c++/15.2.0/psp"
+    - "-isystem"
+    - "../sdk/psp/include/c++/15.2.0/backward"
+    - "-isystem" # C stdlib has to be included after C++ stdlib
+    - "../sdk/psp/include"
   Remove:
     - -G0
 Diagnostics:
   Suppress:
     - pp_expr_bad_token_lparen
-    - expected_fn_body
-    - redefinition_different_typedef
-    - typename_nested_not_found

@@ -21,7 +21,7 @@ const Palette ToolItem::LEVEL_COLORS[ToolItem::MAX_LEVEL] = {
 ToolItem::ToolItem(ToolType* type, const u8 level) noexcept : type(type), level(level) {}
 
 std::string ToolItem::get_name() const noexcept {
-	return std::string(this->LEVEL_NAMES[level]) + " " + type->name;
+	return std::string(this->LEVEL_NAMES[level]) + " " + this->type->name;
 }
 
 bool ToolItem::can_attack() const noexcept {

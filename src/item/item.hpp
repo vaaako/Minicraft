@@ -4,6 +4,7 @@
 #include "gfx/renderer.hpp"
 #include "psptypes.h"
 #include "world/world.hpp"
+
 #include <string>
 
 class Player;
