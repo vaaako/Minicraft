@@ -1,5 +1,4 @@
 #include "player.hpp"
-#include "dimensions.hpp"
 #include "item/toolitem.hpp"
 #include "menu/inventorymenu.hpp"
 #include "world/worldgen.hpp"
@@ -50,11 +49,7 @@ void Player::update(World& world) noexcept {
 	// Can only attack when 'attack_time' is 0
 	if(this->attack_time > 0) this->attack_time--;
 	if(osl_pad.pressed.cross) {
-		// if(this->stamina != 0) {
-			// this->stamina--;
-			// this->stamina_recharge = 0;
-			this->attack(world);
-		// }
+		this->attack(world);
 	}
 
 	// Check stamina
@@ -141,8 +136,8 @@ void Player::draw(Renderer& renderer) noexcept {
 	this->sprite.x = sx * this->sprite.w; // Advance by width
 
 	// Player always drawn at the center of the screen
-	const s32 screen_x = Dimensions::PSP_WIDTH4 - 8; // 'WIDTH - 8': minus player size
-	const s32 screen_y = Dimensions::PSP_HEIGHT4 - 8;
+	const s32 screen_x = Renderer::WIDTH2 - 8; // 'WIDTH - 8': minus player size
+	const s32 screen_y = Renderer::HEIGHT2 - 8;
 	renderer.draw(this->sprite, screen_x, screen_y);
 }
 

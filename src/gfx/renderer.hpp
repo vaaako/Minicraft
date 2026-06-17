@@ -14,6 +14,8 @@ class Renderer {
 		static constexpr u8 TILE_SIZE = 8;
 		static constexpr u32 WIDTH = Dimensions::PSP_WIDTH2;
 		static constexpr u32 HEIGHT = Dimensions::PSP_HEIGHT2;
+		static constexpr u32 WIDTH2 = Dimensions::PSP_WIDTH4;
+		static constexpr u32 HEIGHT2 = Dimensions::PSP_HEIGHT4;
 
 		// Global tick for animations
 		static u64 tick; // billions years to overflow
