@@ -1,5 +1,6 @@
 #include "player.hpp"
 #include "dimensions.hpp"
+#include "item/toolitem.hpp"
 #include "menu/inventorymenu.hpp"
 #include "world/worldgen.hpp"
 #include <oslib/oslib.h>
@@ -49,11 +50,11 @@ void Player::update(World& world) noexcept {
 	// Can only attack when 'attack_time' is 0
 	if(this->attack_time > 0) this->attack_time--;
 	if(osl_pad.pressed.cross) {
-		if(this->stamina != 0) {
-			this->stamina--;
-			this->stamina_recharge = 0;
+		// if(this->stamina != 0) {
+			// this->stamina--;
+			// this->stamina_recharge = 0;
 			this->attack(world);
-		}
+		// }
 	}
 
 	// Check stamina
@@ -88,7 +89,7 @@ void Player::draw(Renderer& renderer) noexcept {
 	s.w = 1;
 	s.h = 1;
 
-	const s32 bottom = Dimensions::PSP_HEIGHT2 - 16;
+	const s32 bottom = Renderer::HEIGHT - 16;
 
 	for(u32 i = 0; i < 10; i++) {
 		// hearts
@@ -107,6 +108,11 @@ void Player::draw(Renderer& renderer) noexcept {
 		}
 		renderer.draw(s, i * 8, bottom + 8);
 	}
+
+	if(this->active_item != NULL) {
+		this->active_item->render_inventory(renderer, 10 * 8, Renderer::HEIGHT  - 16);
+	}
+
 
 	// Sprite column in the sheet depends on direction and animation frame
 	
@@ -141,9 +147,21 @@ void Player::draw(Renderer& renderer) noexcept {
 }
 
 
+bool Player::pay_stamina(const u8 cost) noexcept {
+	if(cost > this->stamina) return false;
+	this->stamina -= cost;
+	this->stamina_recharge = 0; // cooldown
+	return true;
+}
+
 void Player::attack(World& world) noexcept {
 	if(this->attack_time > 0) return;
-	this->attack_time = 4;
+	this->attack_time = 4; // Reset cooldown
+
+	// Calculate stamina cost based on tool level
+	ToolItem* tool = dynamic_cast<ToolItem*>(this->active_item);
+	const u8 stamina_cost = (tool != nullptr)  ? 4 - tool->level : 1;
+	if(!this->pay_stamina(stamina_cost)) return;
 
 	// Calculate target tile based on direction
 	const s32 yo = -2;
@@ -166,5 +184,8 @@ void Player::attack(World& world) noexcept {
 	}
 
 	// Hurt tile with random damage
-	world.hurt_tile(xt, yt, WorldGen::random->next_int(3) + 1);
+	world.hurt_tile(xt, yt,
+		tool,
+		WorldGen::random->next_int(3) + 1
+	);
 }

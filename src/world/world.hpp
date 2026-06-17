@@ -4,6 +4,8 @@
 #include "world/mapdata.hpp"
 #include "world/worldgen.hpp"
 
+class ToolItem;
+
 class World {
 	public:
 		// 'int' to avoid explict convertion when using on palette
@@ -23,7 +25,7 @@ class World {
 		// Returns true for passable tiles
 		bool may_pass(const s32 x, const s32 y, const bool can_swim) const noexcept;
 		// Damage a tile
-		void hurt_tile(const s32 x, const s32 y, const u8 damage) noexcept;
+		void hurt_tile(const s32 x, const s32 y, const ToolItem* tool, const u8 damage) noexcept;
 
 	private:
 		WorldGen worldgen;

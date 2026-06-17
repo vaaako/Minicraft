@@ -3,6 +3,7 @@
 
 #include "item/toolitem.hpp"
 #include "menu/inventorymenu.hpp"
+#include "world/tiles/dirttile.hpp"
 #include "world/tiles/natural/flowertile.hpp"
 #include "world/tiles/natural/stairstile.hpp"
 #include "world/tiles/natural/cactustile.hpp"
@@ -104,6 +105,10 @@ void Game::draw_objs() noexcept {
 					break;
 				case Tile::TILE_STAIR_DOWN:
 					StairsTile::render(this->renderer, this->world, tile_x, tile_y);
+					break;
+
+				case Tile::TILE_DIRT:
+					DirtTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
 			}
 		}

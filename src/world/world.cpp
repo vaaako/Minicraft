@@ -1,4 +1,7 @@
 #include "world/world.hpp"
+#include "item/tooltype.hpp"
+#include "item/toolitem.hpp"
+#include "world/tiles/natural/rocktile.hpp"
 #include "world/tiles/natural/treetile.hpp"
 #include "world/tiles/tile.hpp"
 #include "world/worldgen.hpp"
@@ -42,20 +45,33 @@ void World::on_tile_stepped(const s32 x, const s32 y) const noexcept {
 bool World::may_pass(const s32 x, const s32 y, const bool can_swim) const noexcept {
 	const u8 tile = this->map.get_tile(x, y);
 	switch(tile) {
-		case Tile::TILE_GRASS: return true;
-		case Tile::TILE_SAND: return true;
-		case Tile::TILE_STAIR_DOWN: return true;
-		case Tile::TILE_FLOWER: return true;
+		case Tile::TILE_TREE: return false;
+		case Tile::TILE_ROCK: return false;
+		case Tile::TILE_CACTUS: return false;
 		case Tile::TILE_WATER: return can_swim;
-		default: return false;
+		default: return true;
 	}
 }
 
-void World::hurt_tile(const s32 x, const s32 y, const u8 damage) noexcept {
+void World::hurt_tile(const s32 x, const s32 y, const ToolItem* tool, const u8 damage) noexcept {
+	u8 dmg = damage;
 	switch (this->map.get_tile(x, y)) {
-		case Tile::TILE_TREE:
-			TreeTile::hurt(*this, x, y, damage);
+		case Tile::TILE_TREE: {
+			// Bonus damage with axe
+			if(tool != nullptr && tool->type == ToolType::axe) {
+				dmg += (tool->level + 1) * 2 + WorldGen::random->next_int(4);
+			}
+			TreeTile::hurt(*this, x, y, dmg);
 			break;
+		}
+		case Tile::TILE_ROCK: {
+			// Only damage if with pickaxe
+			if(tool != nullptr && tool->type == ToolType::pickaxe)
+				RockTile::hurt(*this, x, y,
+					WorldGen::random->next_int(10) + tool->level * 5 + 10
+				);
+			break;
+		}
 		default:
 			break;
 	}

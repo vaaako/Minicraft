@@ -17,6 +17,9 @@ class Player : public Mob {
 
 	private:
 		void attack(World& world) noexcept;
+		// Returns true and subtracts cost if player has enough stamina.
+		// Returns false if not enough stamina
+		bool pay_stamina(const u8 cost) noexcept;
 
 	private:
 		// Attack cooldown.

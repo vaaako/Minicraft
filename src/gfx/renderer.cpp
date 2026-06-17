@@ -8,8 +8,8 @@ u64 Renderer::tick = 0;
 // NOTE: Using (WIDTH / 2) and (HEIGHT / 2) to make a zoom effect
 
 Renderer::Renderer(const char* path) noexcept {
-	this->buffer = oslCreateImage(Dimensions::PSP_WIDTH2, Dimensions::PSP_HEIGHT2,
-		OSL_IN_RAM, // Can change to VRAM, but i dont think is safe
+	this->buffer = oslCreateImage(Renderer::WIDTH, Renderer::HEIGHT,
+		OSL_IN_VRAM,
 		OSL_PF_8888 // IN RAM for operations like flip
 	);
 
@@ -100,8 +100,8 @@ void Renderer::draw(const Sprite& sprite, const u32 x, const u32 y) noexcept {
 			const s32 dx = screen_x + (s32)px;
 			const s32 dy = screen_y + (s32)py;
 			// Skip pixels outside the screen bounds
-			if(dx < 0 || dx >= (s32)Dimensions::PSP_WIDTH2) continue;
-			if(dy < 0 || dy >= (s32)Dimensions::PSP_HEIGHT2) continue;
+			if(dx < 0 || dx >= (s32)Renderer::WIDTH) continue;
+			if(dy < 0 || dy >= (s32)Renderer::HEIGHT) continue;
 			// Write pixel to buffer
 			dst_pixels[dx + dy * this->buffer->realSizeX] = pixel;
 		}

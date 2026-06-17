@@ -2,6 +2,7 @@
 
 #include <oslib/oslib.h>
 #include <unordered_map>
+#include "dimensions.hpp"
 #include "gfx/sprite.hpp"
 #include "psptypes.h"
 
@@ -11,6 +12,8 @@ class Renderer {
 		static constexpr u8 MAX_CACHED = 255; // 64klb
 		// Individual tile size in the sprite sheet
 		static constexpr u8 TILE_SIZE = 8;
+		static constexpr u32 WIDTH = Dimensions::PSP_WIDTH2;
+		static constexpr u32 HEIGHT = Dimensions::PSP_HEIGHT2;
 
 		// Global tick for animations
 		static u64 tick; // billions years to overflow
