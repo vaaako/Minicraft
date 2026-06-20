@@ -1,4 +1,5 @@
 #include "entity.hpp"
+#include "world/world.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/entity/Entity.cpp
 

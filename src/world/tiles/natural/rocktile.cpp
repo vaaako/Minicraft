@@ -1,4 +1,6 @@
 #include "world/tiles/natural/rocktile.hpp"
+#include "entity/itementity.hpp"
+#include "item/resourceitem.hpp"
 #include "world/tiles/tile.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/level/tile/RockTile.cpp
@@ -136,18 +138,40 @@ void RockTile::render(Renderer& renderer, const World& world, const s32 x, const
 }
 
 
-void RockTile::hurt(const World& world, const s32 x, const s32 y, const u8 dmg) {
+void RockTile::hurt(World& world, const s32 x, const s32 y, const u8 dmg) {
 	u8& data  = world.map.data[x + y * world.map.w];
 	u8& tile  = world.map.tiles[x + y * world.map.w];
 
 	// Accumulate damage in data array
 	const u8 damage = data + dmg;
 
-	// destroy rock, replace with dirt
-	if(damage >= 50) {
-		tile = Tile::TILE_DIRT;
-		data = 0; // reset
-	} else {
+	// Destroy rock, replace with dirt
+	if(damage < 50) {
 		data = (u8)damage;
+		return;
+	}
+
+	// Destroy rock, replace with dirt
+	tile = Tile::TILE_DIRT;
+	data = 0; // reset
+
+	// drop stone
+	const u32 stone_count = WorldGen::random->next_int(4) + 1;
+	for(u32 i = 0; i < stone_count; i++) {
+		world.add(new ItemEntity(
+			new ResourceItem(Resource::stone),
+			x * 16 + WorldGen::random->next_int(10) + 3,
+			y * 16 + WorldGen::random->next_int(10) + 3
+		));
+	}
+
+	// chance to drop coal
+	const u32 coal_count = WorldGen::random->next_int(2);
+	for(u32 i = 0; i < coal_count; i++) {
+		world.add(new ItemEntity(
+			new ResourceItem(Resource::coal),
+			x * 16 + WorldGen::random->next_int(10) + 3,
+			y * 16 + WorldGen::random->next_int(10) + 3
+		));
 	}
 }

@@ -1,6 +1,7 @@
 #include "player.hpp"
 #include "item/toolitem.hpp"
 #include "menu/inventorymenu.hpp"
+#include "world/world.hpp"
 #include "world/worldgen.hpp"
 #include <oslib/oslib.h>
 
@@ -104,7 +105,7 @@ void Player::draw(Renderer& renderer) noexcept {
 		renderer.draw(s, i * 8, bottom + 8);
 	}
 
-	if(this->active_item != NULL) {
+	if(this->active_item != nullptr) {
 		this->active_item->render_inventory(renderer, 10 * 8, Renderer::HEIGHT  - 16);
 	}
 
@@ -139,6 +140,68 @@ void Player::draw(Renderer& renderer) noexcept {
 	const s32 screen_x = Renderer::WIDTH2 - 8; // 'WIDTH - 8': minus player size
 	const s32 screen_y = Renderer::HEIGHT2 - 8;
 	renderer.draw(this->sprite, screen_x, screen_y);
+
+	// If attacking
+	if(this->attack_time <= 0) return;
+
+	Sprite slash;
+	slash.w = 1;
+	slash.h = 1;
+	slash.scale = 1;
+	slash.y = 13;
+	slash.palette = {
+		RGBA(  0,   0,   0,   0), // idx 0: -1 transparent
+		RGBA(255, 255, 255, 255), // idx 1: 555
+		RGBA(255, 255, 255, 255), // idx 2: 555
+		RGBA(255, 255, 255, 255)  // idx 3: 555
+	};
+
+	const s32 xo = screen_x;
+	const s32 yo = screen_y;
+
+	// icon position, set per-direction below
+	s32 icon_x = xo;
+	s32 icon_y = yo;
+
+	switch(this->dir) {
+		case Mob::Direction::Up:
+			slash.x = 6;
+			slash.flip_x = false; slash.flip_y = false;
+			renderer.draw(slash, xo + 0, yo - 4);
+			slash.flip_x = true;
+			renderer.draw(slash, xo + 8, yo - 4);
+			icon_x = xo + 4; icon_y = yo - 4;
+			break;
+
+		case Mob::Direction::Down:
+			slash.x = 6;
+			slash.flip_x = false; slash.flip_y = true;
+			renderer.draw(slash, xo + 0, yo + 8 + 4);
+			slash.flip_x = true;
+			renderer.draw(slash, xo + 8, yo + 8 + 4);
+			icon_x = xo + 4; icon_y = yo + 8 + 4;
+			break;
+
+		case Mob::Direction::Left:
+			slash.x = 7;
+			slash.flip_x = true; slash.flip_y = false;
+			renderer.draw(slash, xo - 4, yo);
+			slash.flip_y = true;
+			renderer.draw(slash, xo - 4, yo + 8);
+			icon_x = xo - 4; icon_y = yo + 4;
+			break;
+
+		case Mob::Direction::Right:
+			slash.x = 7;
+			slash.flip_x = false; slash.flip_y = false;
+			renderer.draw(slash, xo + 8 + 4, yo);
+			slash.flip_y = true;
+			renderer.draw(slash, xo + 8 + 4, yo + 8);
+			icon_x = xo + 8 + 4; icon_y = yo + 4;
+			break;
+	}
+
+	if(this->active_item != nullptr) renderer.draw(this->active_item->get_icon_sprite(), icon_x, icon_y);
 }
 
 

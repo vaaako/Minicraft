@@ -1,6 +1,8 @@
 #include "world/world.hpp"
 #include "item/tooltype.hpp"
 #include "item/toolitem.hpp"
+#include "particle/smashparticle.hpp"
+#include "particle/textparticle.hpp"
 #include "world/tiles/natural/rocktile.hpp"
 #include "world/tiles/natural/treetile.hpp"
 #include "world/tiles/tile.hpp"
@@ -8,17 +10,49 @@
 
 World::World() noexcept : worldgen(128, 128) {
 	this->map = this->worldgen.create_and_validate_top_map();
+
+	this->player.inventory.add(new ToolItem(ToolType::axe, 0));
+	this->player.inventory.add(new ToolItem(ToolType::pickaxe, 0));
+	this->player.inventory.add(new ToolItem(ToolType::sword, 0));
+}
+
+
+void World::add(Entity* entity) noexcept {
+	this->entities.push_back(entity);
 }
 
 void World::tick() noexcept {
+	// Update player
+	this->player.update(*this);
+
 	// tick random tiles each frame
 	const u32 attempts = map.w * map.h / 50;
 	for(u32 i = 0; i < attempts; i++) {
-		const s32 xt = i < WorldGen::random->next_int(map.w);
+		const s32 xt = WorldGen::random->next_int(map.w);
 		const s32 yt = WorldGen::random->next_int(map.h);
 		this->tile_tick(xt, yt);
 	}
+
+	for(auto it = this->entities.begin(); it != this->entities.end();) {
+		Entity* e = *it;
+		e->update(*this);
+		if(e->removed) {
+			delete e;
+			it = this->entities.erase(it);
+		} else {
+			++it;
+		}
+	}
 }
+
+void World::render_sprites(Renderer& renderer) noexcept {
+	// Render entities
+	for(Entity* e : this->entities) {
+		e->draw(renderer);
+	}
+}
+
+
 
 void World::tile_tick(const s32 x, const s32 y) noexcept {
 	switch(this->map.get_tile(x, y)) {
@@ -55,6 +89,7 @@ bool World::may_pass(const s32 x, const s32 y, const bool can_swim) const noexce
 
 void World::hurt_tile(const s32 x, const s32 y, const ToolItem* tool, const u8 damage) noexcept {
 	u8 dmg = damage;
+	bool hit = false;
 	switch (this->map.get_tile(x, y)) {
 		case Tile::TILE_TREE: {
 			// Bonus damage with axe
@@ -62,17 +97,32 @@ void World::hurt_tile(const s32 x, const s32 y, const ToolItem* tool, const u8 d
 				dmg += (tool->level + 1) * 2 + WorldGen::random->next_int(4);
 			}
 			TreeTile::hurt(*this, x, y, dmg);
+			hit = true;
 			break;
 		}
 		case Tile::TILE_ROCK: {
 			// Only damage if with pickaxe
-			if(tool != nullptr && tool->type == ToolType::pickaxe)
+			if(tool != nullptr && tool->type == ToolType::pickaxe) {
 				RockTile::hurt(*this, x, y,
 					WorldGen::random->next_int(10) + tool->level * 5 + 10
 				);
+				hit = true;
+			}
 			break;
 		}
 		default:
 			break;
+	}
+
+	if(hit) {
+		// visual feedback for any successful hit
+		static const Palette dmg_text_pal = Palette {
+			RGBA(  0,   0,   0,   0), // idx 0: -1
+			RGBA(183,  30,  30, 255), // idx 1: 500
+			RGBA(183,  30,  30, 255), // idx 2: 500
+			RGBA(183,  30,  30, 255), // idx 3: 500
+		};
+		this->add(new SmashParticle(x * 16 + 8, y * 16 + 8));
+		this->add(new TextParticle(dmg, x * 16 + 8, y * 16 + 8, dmg_text_pal));
 	}
 }

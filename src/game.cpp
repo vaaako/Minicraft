@@ -1,7 +1,6 @@
 #include "game.hpp"
 #include "dimensions.hpp"
 
-#include "item/toolitem.hpp"
 #include "menu/inventorymenu.hpp"
 #include "world/tiles/dirttile.hpp"
 #include "world/tiles/natural/flowertile.hpp"
@@ -15,11 +14,7 @@
 #include "world/tiles/tile.hpp"
 #include "world/worldgen.hpp"
 
-Game::Game() noexcept : renderer("assets/sprites/spritesheet.png") {
-	this->player.inventory.add(new ToolItem(ToolType::axe, 0));
-	this->player.inventory.add(new ToolItem(ToolType::pickaxe, 0));
-	this->player.inventory.add(new ToolItem(ToolType::sword, 0));
-}
+Game::Game() noexcept : renderer("assets/sprites/spritesheet.png"), world(World()) {}
 
 Game::~Game() noexcept {
 	delete WorldGen::random;
@@ -39,27 +34,33 @@ void Game::update() noexcept {
 	}
 
 	if(osl_pad.pressed.square) {
-		this->set_menu(new InventoryMenu(this->player));
+		this->set_menu(new InventoryMenu(this->world.player));
 	}
 
-	this->player.update(this->world);
+	this->world.tick();
 }
 
 void Game::draw() noexcept {
 	this->renderer.clear();
 	this->renderer.begin_draw();
 
-	this->draw_objs();
+	this->cam_x = this->world.player.x - Dimensions::PSP_WIDTH4;
+	this->cam_y = this->world.player.y - Dimensions::PSP_HEIGHT4;
+	this->renderer.set_offset(this->cam_x, this->cam_y);
+
+	this->draw_tiles();
+	this->world.render_sprites(this->renderer);
+	this->renderer.set_offset(0, 0);
+
+	// Render outside world to not be affected by offset
+	this->world.player.draw(renderer);
+
 	this->draw_ui();
 
 	this->renderer.flush();
 }
 
-void Game::draw_objs() noexcept {
-	// Descolate this->world to keep player at the center
-	const s32 cam_x = this->player.x - Dimensions::PSP_WIDTH4;
-	const s32 cam_y = this->player.y - Dimensions::PSP_HEIGHT4;
-
+void Game::draw_tiles() noexcept {
 	// Tells first visible tiles.
 	// Camera position is in pixels (e.g., 784)
 	// Dividng by 16 converts pixels to tile index (e.g., 784 / 16 = 49)
@@ -68,10 +69,9 @@ void Game::draw_objs() noexcept {
 	//
 	// Without it, the loop would start on (0, 0),
 	// which may be outside the screen
-	const s32 start_x = cam_x >> 4; // same as 'x / 16'
-	const s32 start_y = cam_y >> 4;
+	const s32 start_x = this->cam_x >> 4; // same as 'x / 16'
+	const s32 start_y = this->cam_y >> 4;
 
-	this->renderer.set_offset(cam_x, cam_y);
 	// '/ 16': Calc how many sprites inside the screen
 	// +1 to make partial tiles also visible
 	// (+2 because 136 / 16 = 8.5)
@@ -113,9 +113,6 @@ void Game::draw_objs() noexcept {
 			}
 		}
 	}
-	this->renderer.set_offset(0, 0);
-
-	this->player.draw(this->renderer);
 }
 
 

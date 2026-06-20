@@ -1,5 +1,6 @@
 #include "item/toolitem.hpp"
 #include "gfx/font.hpp"
+#include "world/worldgen.hpp"
 
 const char* ToolItem::LEVEL_NAMES[ToolItem::MAX_LEVEL] = {
 	"Wood", "Rock", "Iron", "Gold", "Gem"
@@ -20,6 +21,14 @@ const Palette ToolItem::LEVEL_COLORS[ToolItem::MAX_LEVEL] = {
 
 ToolItem::ToolItem(ToolType* type, const u8 level) noexcept : type(type), level(level) {}
 
+Sprite ToolItem::get_icon_sprite() const noexcept {
+	Sprite s;
+	s.x = this->type->sx;
+	s.y = 5;
+	s.palette = this->LEVEL_COLORS[this->level];
+	return s;
+}
+
 std::string ToolItem::get_name() const noexcept {
 	return std::string(this->LEVEL_NAMES[level]) + " " + this->type->name;
 }
@@ -35,10 +44,6 @@ u8 ToolItem::get_attack_damage_bonus() const noexcept {
 }
 
 void ToolItem::render_inventory(Renderer& renderer, const u32 x, const u32 y) const noexcept {
-	Sprite s;
-	s.x = this->type->sx;
-	s.y = 5;
-	s.palette = this->LEVEL_COLORS[this->level];
-	renderer.draw(s, x, y);
+	renderer.draw(this->get_icon_sprite(), x, y);
 	Font::draw(renderer, this->get_name(), x + 8, y);
 }

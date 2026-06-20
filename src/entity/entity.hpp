@@ -3,16 +3,19 @@
 #include "gfx/renderer.hpp"
 #include "gfx/sprite.hpp" // Just "sprite.hpp" doesn't work on lsp for some reason
 #include "psptypes.h"
-#include "world/world.hpp"
+
+class World;
 
 // Interactable
 class Entity {
 	public:
 		// World position
-		u32 x, y;
+		s32 x, y;
 		// Collision radius
 		u32 xr = 6, yr = 6;
 		bool can_swim = true;
+		// True if must remove from world
+		bool removed = false;
 
 	public:
 		Entity() noexcept = default;

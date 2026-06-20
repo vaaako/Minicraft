@@ -1,4 +1,6 @@
 #include "world/tiles/natural/treetile.hpp"
+#include "entity/itementity.hpp"
+#include "item/resourceitem.hpp"
 #include "world/tiles/natural/grasstile.hpp"
 #include "world/tiles/tile.hpp"
 
@@ -95,19 +97,49 @@ void TreeTile::render(Renderer& renderer, const World& world, const s32 x, const
 }
 
 
-void TreeTile::hurt(const World& world, const s32 x, const s32 y, const u8 dmg) {
+void TreeTile::hurt(World& world, const s32 x, const s32 y, const u8 dmg) {
 	u8& data  = world.map.data[x + y * world.map.w];
 	u8& tile  = world.map.tiles[x + y * world.map.w];
+
+	// chance to drop apple even without destroying the tree
+	if(WorldGen::random->next_int(10) == 0) {
+		world.add(new ItemEntity(
+			new ResourceItem(Resource::apple),
+			x * 16 + WorldGen::random->next_int(10) + 3,
+			y * 16 + WorldGen::random->next_int(10) + 3
+		));
+	}
 
 	// Accumulate damage in data array
 	const u8 damage = data + dmg;
 
-	// destroy tree, replace with grass
-	if(damage >= 20) {
-		tile = Tile::TILE_GRASS;
-		data = 0; // reset
-	// store accumulated damage
-	} else {
+	// Store accumulated damage
+	if(damage < 20) {
 		data = damage;
+		return;
+	}
+
+	// Destroy tree, replace with grass
+	tile = Tile::TILE_GRASS;
+	data = 0; // reset
+
+	// Droop wood
+	const u32 wood_count = WorldGen::random->next_int(2) + 1;
+	for(u32 i = 0; i < wood_count; i++) {
+		world.add(new ItemEntity(
+			new ResourceItem(Resource::wood),
+			x * 16 + WorldGen::random->next_int(10) + 3,
+			y * 16 + WorldGen::random->next_int(10) + 3
+		));
+	}
+
+	// Chance to drop acorns
+	const u32 acorn_count = WorldGen::random->next_int(WorldGen::random->next_int(4) + 1);
+	for(u32 i = 0; i < acorn_count; i++) {
+		world.add(new ItemEntity(
+			new ResourceItem(Resource::acorn),
+			x * 16 + WorldGen::random->next_int(10) + 3,
+			y * 16 + WorldGen::random->next_int(10) + 3
+		));
 	}
 }

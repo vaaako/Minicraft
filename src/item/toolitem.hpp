@@ -18,6 +18,7 @@ class ToolItem : public Item {
 		ToolItem(ToolType* type, const u8 level) noexcept;
 		~ToolItem() noexcept override = default;
 
+		Sprite get_icon_sprite() const noexcept override;
 		std::string get_name() const noexcept override;
 		u8 get_attack_damage_bonus() const noexcept override;
 		bool can_attack() const noexcept override;

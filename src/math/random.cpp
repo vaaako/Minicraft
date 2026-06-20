@@ -1,5 +1,6 @@
 #include "math/random.hpp"
 #include "oslmath.h"
+#include <cmath>
 #include <psprtc.h>
 #include <time.h>
 
@@ -15,4 +16,16 @@ s32 Random::next_int(const u32 max) noexcept {
 
 float Random::next_float() noexcept {
 	return oslRandf(0, 0.99999999999f);
+}
+
+float Random::next_gaussian() noexcept {
+	// slow
+	float x = 0;
+	for(u8 i = 0; i < 25; i++) {
+		x += this->next_float();
+	}
+
+	x -= 25 / 2.0f;
+	x /= std::sqrt(25 / 12.0f);
+	return x;
 }

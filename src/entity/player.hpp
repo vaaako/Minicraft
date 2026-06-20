@@ -6,7 +6,7 @@
 
 class Player : public Mob {
 	public:
-		Item* active_item;
+		Item* active_item = nullptr;
 		Inventory inventory;
 
 	public:

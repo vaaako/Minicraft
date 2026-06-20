@@ -1,4 +1,5 @@
 #include "game.hpp"
+#include "item/resource/resource.hpp"
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <oslib/oslib.h>
@@ -21,6 +22,7 @@ int main() {
 	// NOTE: For some reason, inside Game constructor, the world gen is always the same
 	// even tough the seeds are different each time
 	WorldGen::random = new Random();
+	Resource::init();
 	Game game = Game();
 
 	while(!osl_quit) {

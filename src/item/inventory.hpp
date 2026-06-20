@@ -1,6 +1,7 @@
 #pragma once
 
 #include "item/item.hpp"
+#include "item/resourceitem.hpp"
 #include <deque>
 
 // Holds a list of items the player is carrying
@@ -17,5 +18,7 @@ class Inventory {
 		void add(Item* item, const u32 index) noexcept;
 		// removes and returns item at index
 		Item* remove(const u32 index) noexcept;
+
 	private:
+		ResourceItem* find_resource(Resource* resource) noexcept;
 };

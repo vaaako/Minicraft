@@ -3,7 +3,6 @@
 #include "entity/mob.hpp"
 #include "gfx/renderer.hpp"
 #include "psptypes.h"
-#include "world/world.hpp"
 
 #include <string>
 
@@ -13,6 +12,8 @@ class Player;
 struct Item {
 	virtual ~Item() noexcept = default;
 
+	// Returns the sprite used to represent this item when dropped in the world
+	virtual Sprite get_icon_sprite() const noexcept = 0;
 	// returns the sprite X position in the spritesheet
 	virtual u8 get_sprite() const noexcept { return 0; }
 	// returns the item name shown in inventory
