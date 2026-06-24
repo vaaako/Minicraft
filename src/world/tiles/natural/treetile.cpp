@@ -29,16 +29,16 @@ void TreeTile::render(Renderer& renderer, const World& world, const s32 x, const
 	};
 
 	// check cardinal neighbors
-	const bool u  = world.map.get_tile(x,     y - 1) == Tile::TILE_TREE; // up
-	const bool d  = world.map.get_tile(x,     y + 1) == Tile::TILE_TREE; // down
-	const bool l  = world.map.get_tile(x - 1, y    ) == Tile::TILE_TREE; // left
-	const bool r  = world.map.get_tile(x + 1, y    ) == Tile::TILE_TREE; // right
+	const bool u  = world.map.get_tile(x,     y - 1) == Tile::TREE; // up
+	const bool d  = world.map.get_tile(x,     y + 1) == Tile::TREE; // down
+	const bool l  = world.map.get_tile(x - 1, y    ) == Tile::TREE; // left
+	const bool r  = world.map.get_tile(x + 1, y    ) == Tile::TREE; // right
 
 	// check diagonal neighbors
-	const bool ul = world.map.get_tile(x - 1, y - 1) == Tile::TILE_TREE; // up-left
-	const bool ur = world.map.get_tile(x + 1, y - 1) == Tile::TILE_TREE; // up-right
-	const bool dl = world.map.get_tile(x - 1, y + 1) == Tile::TILE_TREE; // down-left
-	const bool dr = world.map.get_tile(x + 1, y + 1) == Tile::TILE_TREE; // down-right
+	const bool ul = world.map.get_tile(x - 1, y - 1) == Tile::TREE; // up-left
+	const bool ur = world.map.get_tile(x + 1, y - 1) == Tile::TREE; // up-right
+	const bool dl = world.map.get_tile(x - 1, y + 1) == Tile::TREE; // down-left
+	const bool dr = world.map.get_tile(x + 1, y + 1) == Tile::TREE; // down-right
 
 	// render grass underneath first
 	GrassTile::render(renderer, world, x, y);
@@ -120,7 +120,7 @@ void TreeTile::hurt(World& world, const s32 x, const s32 y, const u8 dmg) {
 	}
 
 	// Destroy tree, replace with grass
-	tile = Tile::TILE_GRASS;
+	tile = Tile::GRASS;
 	data = 0; // reset
 
 	// Droop wood

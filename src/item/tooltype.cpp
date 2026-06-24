@@ -6,4 +6,5 @@ ToolType* ToolType::sword   = new ToolType("Swrd", 2);
 ToolType* ToolType::pickaxe = new ToolType("Pick", 3);
 ToolType* ToolType::axe     = new ToolType("Axe",  4);
 
-ToolType::ToolType(const char* name, const u8 sx) noexcept : name(name), sx(sx) {}
+ToolType::ToolType(const char* name, const u8 sx) noexcept
+	: name(name), sx(sx) {}

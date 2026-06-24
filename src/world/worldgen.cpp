@@ -19,11 +19,11 @@ MapData WorldGen::create_and_validate_top_map() noexcept {
 		for(u32 i = 0; i < this->w * this->h; i++) count[result.tiles[i]]++;
 
 		// Reject map if minimum criteria wasn't achived
-		if(count[Tile::TILE_ROCK]       < 100) { delete[] result.tiles; delete[] result.data; continue; }
-		if(count[Tile::TILE_SAND]       < 100) { delete[] result.tiles; delete[] result.data; continue; }
-		if(count[Tile::TILE_GRASS]      < 100) { delete[] result.tiles; delete[] result.data; continue; }
-		if(count[Tile::TILE_TREE]       < 100) { delete[] result.tiles; delete[] result.data; continue; }
-		if(count[Tile::TILE_STAIR_DOWN] <   2) { delete[] result.tiles; delete[] result.data; continue; }
+		if(count[Tile::ROCK]       < 100) { delete[] result.tiles; delete[] result.data; continue; }
+		if(count[Tile::SAND]       < 100) { delete[] result.tiles; delete[] result.data; continue; }
+		if(count[Tile::GRASS]      < 100) { delete[] result.tiles; delete[] result.data; continue; }
+		if(count[Tile::TREE]       < 100) { delete[] result.tiles; delete[] result.data; continue; }
+		if(count[Tile::STAIR_DOWN] <   2) { delete[] result.tiles; delete[] result.data; continue; }
 
 		return result;
 	}
@@ -79,11 +79,11 @@ MapData WorldGen::create_top_map() const noexcept {
 
 			// Assign base tile type
 			if(val < -0.5f) {
-				tiles[i] = Tile::TILE_WATER;
+				tiles[i] = Tile::WATER;
 			} else if(val > 0.5f && mval < -1.5f) {
-				tiles[i] = Tile::TILE_ROCK;
+				tiles[i] = Tile::ROCK;
 			} else {
-				tiles[i] = Tile::TILE_GRASS;
+				tiles[i] = Tile::GRASS;
 			}
 		}
 	}
@@ -105,8 +105,8 @@ MapData WorldGen::create_top_map() const noexcept {
 				for(s32 yy = yo - 1; yy <= yo + 1; yy++) {
 					for(s32 xx = xo - 1; xx <= xo + 1; xx++) {
 						if((xx >= 0 && yy >= 0) && ( xx < w && yy < h)) {
-							if(tiles[xx + yy * w] == Tile::TILE_GRASS)
-								tiles[xx + yy * w] = Tile::TILE_SAND;
+							if(tiles[xx + yy * w] == Tile::GRASS)
+								tiles[xx + yy * w] = Tile::SAND;
 						}
 					}
 				}
@@ -123,8 +123,8 @@ MapData WorldGen::create_top_map() const noexcept {
 			const s32 xx = x + WorldGen::random->next_int(15) - WorldGen::random->next_int(15);
 			const s32 yy = y + WorldGen::random->next_int(15) - WorldGen::random->next_int(15);
 			if((xx >= 0 && yy >= 0) && (xx < w && yy < h)) {
-				if(tiles[xx + yy * w] == Tile::TILE_GRASS)
-					tiles[xx + yy * w] = Tile::TILE_TREE;
+				if(tiles[xx + yy * w] == Tile::GRASS)
+					tiles[xx + yy * w] = Tile::TREE;
 			}
 		}
 	}
@@ -140,8 +140,8 @@ MapData WorldGen::create_top_map() const noexcept {
 			const s32 xx = x + WorldGen::random->next_int(5) - WorldGen::random->next_int(5);
 			const s32 yy = y + WorldGen::random->next_int(5) - WorldGen::random->next_int(5);
 			if((xx >= 0 && yy >= 0) && (xx < w && yy < h)) {
-				if(tiles[xx + yy * w] == Tile::TILE_GRASS) {
-					tiles[xx + yy * w] = Tile::TILE_FLOWER;
+				if(tiles[xx + yy * w] == Tile::GRASS) {
+					tiles[xx + yy * w] = Tile::FLOWER;
 					// Store color in data array: low 4 bits = base col, high 4 bits = variation
 					data[xx + yy * w] = (u8)(col + WorldGen::random->next_int(4) * 16);
 				}
@@ -154,8 +154,8 @@ MapData WorldGen::create_top_map() const noexcept {
 		// Always inside the range, no need to check
 		const u32 xx = WorldGen::random->next_int(w);
 		const u32 yy = WorldGen::random->next_int(h);
-		if(tiles[xx + yy * w] == Tile::TILE_SAND) {
-			tiles[xx + yy * w] = Tile::TILE_CACTUS;
+		if(tiles[xx + yy * w] == Tile::SAND) {
+			tiles[xx + yy * w] = Tile::CACTUS;
 		}
 	}
 
@@ -171,12 +171,12 @@ MapData WorldGen::create_top_map() const noexcept {
 		bool valid = true;
 		for(s32 yy = y - 1; yy <= (y + 1) && valid; yy++) {
 			for(s32 xx = x - 1; xx <= (x + 1) && valid; xx++) {
-				if(tiles[xx + yy * w] != Tile::TILE_ROCK)  valid = false;
+				if(tiles[xx + yy * w] != Tile::ROCK)  valid = false;
 			}
 		}
 
 		if(valid) {
-			tiles[x + y * w] = Tile::TILE_STAIR_DOWN;
+			tiles[x + y * w] = Tile::STAIR_DOWN;
 			count++;
 			if(count == 4) break;
 		}

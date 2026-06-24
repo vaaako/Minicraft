@@ -7,6 +7,6 @@ MapData::~MapData() noexcept {
 }
 
 u8 MapData::get_tile(const s32 x, const s32 y) const noexcept {
-	if((x < 0 || y < 0) || (x >= this->w || y >= this->h)) return Tile::TILE_ROCK;
+	if((x < 0 || y < 0) || (x >= this->w || y >= this->h)) return Tile::ROCK;
 	return this->tiles[x + y * this->w];
 }

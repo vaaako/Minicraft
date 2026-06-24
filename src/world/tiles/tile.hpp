@@ -1,16 +1,35 @@
 #pragma once
 
+#include "item/tooltype.hpp"
 #include "psptypes.h"
+#include <unordered_map>
 
-enum Tile : u8 {
-	TILE_WATER = 0,
-	TILE_ROCK,
-	TILE_GRASS,
-	TILE_SAND,
-	TILE_TREE,
-	TILE_FLOWER,
-	TILE_CACTUS,
-	TILE_STAIR_DOWN,
+struct Tile {
+	enum : u8 {
+		WATER = 0,
+		ROCK,
+		GRASS,
+		SAND,
+		TREE,
+		FLOWER,
+		CACTUS,
+		STAIR_DOWN,
 
-	TILE_DIRT
+		DIRT
+	};
+
+	struct Properties {
+		u8 max_health;
+		// Tile to become when destroyed
+		u8 replace_tile;
+		// 1 = any
+		int required_tool_flags;
+	};
+
+	std::unordered_map<u8, Tile::Properties> PROPS = {
+		{ TREE, Properties { 20, Tile::GRASS, ToolType::TOOL_NONE | ToolType::TOOL_AXE } },
+		{ ROCK, Properties { 50, Tile::DIRT, ToolType::TOOL_AXE } }
+	};
 };
+
+// if(PROPS[tile].required_tool_flags & player.tool)

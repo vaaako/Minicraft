@@ -56,7 +56,7 @@ void World::render_sprites(Renderer& renderer) noexcept {
 
 void World::tile_tick(const s32 x, const s32 y) noexcept {
 	switch(this->map.get_tile(x, y)) {
-		case Tile::TILE_SAND:
+		case Tile::SAND:
 			// reduce stepped-on effect over time
 			if(this->map.data[x + y * map.w] > 0) map.data[x + y * map.w]--;
 			break;
@@ -68,7 +68,7 @@ void World::tile_tick(const s32 x, const s32 y) noexcept {
 void World::on_tile_stepped(const s32 x, const s32 y) const noexcept {
 	const u8 tile = this->map.get_tile(x, y);
 	switch(tile) {
-		case Tile::TILE_SAND:
+		case Tile::SAND:
 			this->map.data[x + y * this->map.w] = 10;
 			break;
 		default:
@@ -79,10 +79,10 @@ void World::on_tile_stepped(const s32 x, const s32 y) const noexcept {
 bool World::may_pass(const s32 x, const s32 y, const bool can_swim) const noexcept {
 	const u8 tile = this->map.get_tile(x, y);
 	switch(tile) {
-		case Tile::TILE_TREE: return false;
-		case Tile::TILE_ROCK: return false;
-		case Tile::TILE_CACTUS: return false;
-		case Tile::TILE_WATER: return can_swim;
+		case Tile::TREE: return false;
+		case Tile::ROCK: return false;
+		case Tile::CACTUS: return false;
+		case Tile::WATER: return can_swim;
 		default: return true;
 	}
 }
@@ -91,16 +91,17 @@ void World::hurt_tile(const s32 x, const s32 y, const ToolItem* tool, const u8 d
 	u8 dmg = damage;
 	bool hit = false;
 	switch (this->map.get_tile(x, y)) {
-		case Tile::TILE_TREE: {
+		case Tile::TREE: {
 			// Bonus damage with axe
 			if(tool != nullptr && tool->type == ToolType::axe) {
 				dmg += (tool->level + 1) * 2 + WorldGen::random->next_int(4);
 			}
+
 			TreeTile::hurt(*this, x, y, dmg);
 			hit = true;
 			break;
 		}
-		case Tile::TILE_ROCK: {
+		case Tile::ROCK: {
 			// Only damage if with pickaxe
 			if(tool != nullptr && tool->type == ToolType::pickaxe) {
 				RockTile::hurt(*this, x, y,

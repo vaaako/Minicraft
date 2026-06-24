@@ -10,8 +10,9 @@ void Inventory::add(Item* item) noexcept {
 
 void Inventory::add(Item* item, const u32 index) noexcept {
 	// Try to stack with existing resource item
-	ResourceItem* to_take = dynamic_cast<ResourceItem*>(item);
+	ResourceItem* to_take = dynamic_cast<ResourceItem*>(item); // Item got 
 	if(to_take != nullptr) {
+		// If item on inventory
 		ResourceItem* has = this->find_resource(to_take->resource);
 		if(has != nullptr) {
 			has->count += to_take->count;

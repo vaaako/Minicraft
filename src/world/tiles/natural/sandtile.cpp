@@ -22,9 +22,9 @@ void SandTile::render(Renderer& renderer, const World& world, const s32 x, const
 	// sand, cactus and water all suppress the border on the sand tile side
 	auto connects_to_sand = [&](const s32 tx, const s32 ty) {
 		const u8 t = world.map.get_tile(tx, ty);
-		return t == Tile::TILE_SAND   ||
-			t == Tile::TILE_CACTUS ||
-			t == Tile::TILE_WATER;  // not on original, because it uses other rendering system
+		return t == Tile::SAND   ||
+			t == Tile::CACTUS ||
+			t == Tile::WATER;  // not on original, because it uses other rendering system
 	};
 
 	const bool u = !connects_to_sand(x, y - 1); // up

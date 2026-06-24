@@ -1,6 +1,5 @@
 #include "world/tiles/dirttile.hpp"
 #include "gfx/pallete.hpp"
-#include "world/tiles/tile.hpp"
 
 // https://github.com/konchunas/minicraft-psp/blob/master/level/tile/DirtTile.cpp
 

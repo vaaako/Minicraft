@@ -22,7 +22,7 @@ void GrassTile::render(Renderer& renderer, const World& world, const s32 x, cons
 	// returns true if the neighboring tile should not show a grass border transition
 	auto connects_to_grass = [&](const s32 tx, const s32 ty) {
 		const u8 t = world.map.get_tile(tx, ty);
-		return t == Tile::TILE_GRASS || t == Tile::TILE_TREE || t == Tile::TILE_FLOWER;
+		return t == Tile::GRASS || t == Tile::TREE || t == Tile::FLOWER;
 	};
 
 	// check if each neighbor connects to grass

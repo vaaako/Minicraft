@@ -4,6 +4,15 @@
 
 // Defines the type of a tool
 struct ToolType {
+	enum Flags : u8 {
+		TOOL_NONE    = 1 << 0,
+		TOOL_SHOVEL  = 1 << 1,
+		TOOL_HOE     = 1 << 2,
+		TOOL_SWORD   = 1 << 3,
+		TOOL_PICKAXE = 1 << 4,
+		TOOL_AXE     = 1 << 5,
+	};
+
 	static ToolType* shovel;
 	static ToolType* hoe;
 	static ToolType* sword;

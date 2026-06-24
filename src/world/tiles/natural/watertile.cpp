@@ -27,16 +27,16 @@ void WaterTile::render(Renderer& renderer, const World& world, const s32 x, cons
 	};
 
 	// check if each neighbor connects to grass
-	const bool u = world.map.get_tile(x, y - 1) != Tile::TILE_WATER; // up
-	const bool d = world.map.get_tile(x, y + 1) != Tile::TILE_WATER; // down
-	const bool l = world.map.get_tile(x - 1, y) != Tile::TILE_WATER; // left
-	const bool r = world.map.get_tile(x + 1, y) != Tile::TILE_WATER; // right
+	const bool u = world.map.get_tile(x, y - 1) != Tile::WATER; // up
+	const bool d = world.map.get_tile(x, y + 1) != Tile::WATER; // down
+	const bool l = world.map.get_tile(x - 1, y) != Tile::WATER; // left
+	const bool r = world.map.get_tile(x + 1, y) != Tile::WATER; // right
 
 	// check if each neighbor connects to grass
-	const bool su = u && world.map.get_tile(x, y - 1) == Tile::TILE_SAND; // up
-	const bool sd = d && world.map.get_tile(x, y + 1) == Tile::TILE_SAND; // down
-	const bool sl = l && world.map.get_tile(x - 1, y) == Tile::TILE_SAND; // left
-	const bool sr = r && world.map.get_tile(x + 1, y) == Tile::TILE_SAND; // right
+	const bool su = u && world.map.get_tile(x, y - 1) == Tile::SAND; // up
+	const bool sd = d && world.map.get_tile(x, y + 1) == Tile::SAND; // down
+	const bool sl = l && world.map.get_tile(x - 1, y) == Tile::SAND; // left
+	const bool sr = r && world.map.get_tile(x + 1, y) == Tile::SAND; // right
 
 	// Deterministic random variation based on position, avoids flickering
 	const u32 anim = Renderer::tick / 20;

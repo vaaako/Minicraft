@@ -23,16 +23,16 @@ void RockTile::render(Renderer& renderer, const World& world, const s32 x, const
 	};
 
 	// check cardinal neighbors
-	const bool u = world.map.get_tile(x, y - 1) != Tile::TILE_ROCK; // up
-	const bool d = world.map.get_tile(x, y + 1) != Tile::TILE_ROCK; // down
-	const bool l = world.map.get_tile(x - 1, y) != Tile::TILE_ROCK; // left
-	const bool r = world.map.get_tile(x + 1, y) != Tile::TILE_ROCK; // right
+	const bool u = world.map.get_tile(x, y - 1) != Tile::ROCK; // up
+	const bool d = world.map.get_tile(x, y + 1) != Tile::ROCK; // down
+	const bool l = world.map.get_tile(x - 1, y) != Tile::ROCK; // left
+	const bool r = world.map.get_tile(x + 1, y) != Tile::ROCK; // right
 
 	// check diagonal neighbors
-	const bool ul = world.map.get_tile(x - 1, y - 1) != Tile::TILE_ROCK; // up-left
-	const bool dl = world.map.get_tile(x - 1, y + 1) != Tile::TILE_ROCK; // down-left
-	const bool ur = world.map.get_tile(x + 1, y - 1) != Tile::TILE_ROCK; // up-right
-	const bool dr = world.map.get_tile(x + 1, y + 1) != Tile::TILE_ROCK; // down-right
+	const bool ul = world.map.get_tile(x - 1, y - 1) != Tile::ROCK; // up-left
+	const bool dl = world.map.get_tile(x - 1, y + 1) != Tile::ROCK; // down-left
+	const bool ur = world.map.get_tile(x + 1, y - 1) != Tile::ROCK; // up-right
+	const bool dr = world.map.get_tile(x + 1, y + 1) != Tile::ROCK; // down-right
 
 	Sprite s;
 	s.x = 0;
@@ -152,7 +152,7 @@ void RockTile::hurt(World& world, const s32 x, const s32 y, const u8 dmg) {
 	}
 
 	// Destroy rock, replace with dirt
-	tile = Tile::TILE_DIRT;
+	tile = Tile::DIRT;
 	data = 0; // reset
 
 	// drop stone

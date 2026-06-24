@@ -82,32 +82,32 @@ void Game::draw_tiles() noexcept {
 
 			// NOTE: switch-case because is faster than vtable lookup
 			switch (this->world.map.get_tile(tile_x, tile_y)) {
-				case Tile::TILE_GRASS:
+				case Tile::GRASS:
 					GrassTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_WATER:
+				case Tile::WATER:
 					WaterTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_ROCK:
+				case Tile::ROCK:
 					RockTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_SAND:
+				case Tile::SAND:
 					SandTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_TREE:
+				case Tile::TREE:
 					TreeTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_CACTUS:
+				case Tile::CACTUS:
 					CactusTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_FLOWER:
+				case Tile::FLOWER:
 					FlowerTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
-				case Tile::TILE_STAIR_DOWN:
+				case Tile::STAIR_DOWN:
 					StairsTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
 
-				case Tile::TILE_DIRT:
+				case Tile::DIRT:
 					DirtTile::render(this->renderer, this->world, tile_x, tile_y);
 					break;
 			}
